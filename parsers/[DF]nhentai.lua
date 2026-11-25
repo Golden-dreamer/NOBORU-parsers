@@ -1,4 +1,4 @@
-nhentai = Parser:new("nhentai", "https://nhentai.to", "DIF", "NHENTAI", 8)
+nhentai = Parser:new("nhentai", "https://nhentai.to", "DIF", "NHENTAI", 9)
 
 nhentai.NSFW = true
 local U=NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
@@ -115,6 +115,38 @@ function nhentai:searchManga(search,page,dt,tags)
 end
 
 
+local function galleryDescription(content)
+	local lines = {}
+	for section, body in content:gmatch('(<section%s[^>]*>)(.-)</section>') do
+		if U.attr(section, "id") == "tags" then
+			for div, row in body:gmatch('(<div%s[^>]*>)(.-)</div>') do
+				local class = " " .. (U.attr(div, "class") or "") .. " "
+				local label, span, values = row:match('^(.-)(<span%s[^>]*>)(.*)$')
+				if class:find('%stag%-container%s') and span and U.attr(span, "class") == "tags" then
+					label = U.text(label):gsub(':%s*$', '')
+					local entries, hasLinks = {}, false
+					for entry in values:gmatch('<a%s[^>]*>(.-)</a>') do
+						hasLinks = true
+						local name, count = "", ""
+						for tag, value in entry:gmatch('(<span%s[^>]*>)(.-)</span>') do
+							local field = U.attr(tag, "class")
+							if field == "name" then name = U.text(value) end
+							if field == "count" then count = U.text(value) end
+						end
+						if name ~= "" then
+							entries[#entries + 1] = count ~= "" and (name .. " (" .. count .. ")") or name
+						end
+					end
+					local text = hasLinks and table.concat(entries, ", ") or U.text(values)
+					if label ~= "" and text ~= "" then lines[#lines + 1] = label .. ": " .. text end
+				end
+			end
+			break
+		end
+	end
+	return table.concat(lines, "\n")
+end
+
 function nhentai:getChapters(manga, dt)
 	dt[#dt + 1] = {
 		Name = "Read chapter",
@@ -122,6 +154,8 @@ function nhentai:getChapters(manga, dt)
 		Pages = {},
 		Manga = manga
 	}
+	local ok, content = pcall(U.request, U.absolute(self.Link.."/", manga.Link))
+	if ok then dt.Description = galleryDescription(content) end
 end
 
 function nhentai:prepareChapter(chapter, dt)
