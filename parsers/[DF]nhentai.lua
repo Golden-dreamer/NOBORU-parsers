@@ -1,4 +1,4 @@
-nhentai = Parser:new("nhentai", "https://nhentai.to", "DIF", "NHENTAI", 11)
+nhentai = Parser:new("nhentai", "https://nhentai.to", "DIF", "NHENTAI", 12)
 
 nhentai.NSFW = true
 local U=NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")

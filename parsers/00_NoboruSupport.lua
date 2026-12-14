@@ -454,7 +454,7 @@ function U.request(link)
  end
  if text=='' then error('Parser: empty response from '..host..' (text and file requests failed)') end
  if text:find('router.parklogic.com',1,true) or text:find('assets.abovedomains.com',1,true) then error('Parser: domain is parked, not a catalogue') end
- if text:find('<title>Just a moment',1,true) or text:find('cf-chl-widget',1,true) then error('Parser: Cloudflare challenge; browser gateway required') end
+ if text:find('<title>Just a moment',1,true) or text:find('cf-chl-widget',1,true) then error('Parser: site returned a Cloudflare challenge instead of content') end
  return text
 end
 function U.decodeJSON(content)
@@ -528,21 +528,8 @@ function U.termOptions(content,query)
  error('Parser: truncated term dictionary')
 end
 
--- Image conversion endpoint: same host as the configured forward proxy, port 8182.
--- An explicit NoboruImageGateway URL can override this for a different server.
 function U.image(url,referer)
- local path=url:match('^[^?#]+')
- if ImageFormats and ImageFormats.webp and referer and path and not path:lower():match('%.avif$') then
-  return {Link=url,Header1='Referer: '..referer,Header2='Accept-Encoding: identity'}
- end
- local endpoint=NoboruImageGateway
- if not endpoint then
-  assert(Settings.UseProxy,"Parser: enable the proxy or configure NoboruImageGateway")
-  local host=(Settings.ProxyIP or ""):gsub("^%w+://",""):gsub("/+$","")
-  assert(host~="" and not host:find("[/@]"),"Parser: invalid proxy host")
-  endpoint="http://"..host..":8182/image"
- end
- return endpoint.."?url="..U.encode(url:gsub("%%%%","%%"))
+ return {Link=url,Header1=referer and 'Referer: '..referer,Header2='Accept-Encoding: identity'}
 end
 NoboruSupport=U
 return U

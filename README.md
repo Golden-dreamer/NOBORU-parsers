@@ -183,4 +183,4 @@ Optional `Parser:getRandomManga(page, dest_table)` enables the Random mode. Retu
 
 Use Lua 5.3 for syntax checks. Respect the shared helpers' URL/POST length limits. JSON may arrive with a trailing NUL; the shared decoder handles this and uses byte offsets despite NOBORU's UTF-8 `string.sub` override.
 
-Image bytes must be supported by the runtime. `U.image(url, referer)` returns a direct image request for WebP-capable clients, using the parser's Referer. Older clients and explicit `.avif` URLs retain the legacy converter route. Check magic bytes and content encoding: a `.jpg` response can still contain WebP, gzip or HTML.
+`U.image(url, referer)` returns a request for the original URL with the parser's Referer. No image conversion service is required. Install a [WebP-capable NOBORU build](https://github.com/Golden-dreamer/NOBORU/releases) before refreshing catalogs that serve WebP. Older engines cannot display those images; AVIF and animated WebP are not supported. Check the response bytes: a `.jpg` URL can still serve WebP, gzip or HTML.

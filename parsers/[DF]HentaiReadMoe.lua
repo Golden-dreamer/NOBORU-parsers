@@ -1,4 +1,4 @@
-HentaiReadMoe=Parser:new('HentaiRead.moe','https://hentairead.moe','DIF','HENTAIREADMOE',5)
+HentaiReadMoe=Parser:new('HentaiRead.moe','https://hentairead.moe','DIF','HENTAIREADMOE',6)
 HentaiReadMoe.NSFW=true
 HentaiReadMoe.RandomBatchSize=1
 local P=HentaiReadMoe
@@ -70,13 +70,11 @@ end
 
 local function imageLink(url)
     assert(type(url)=='string' and url:match('^https://readimg%.site/galleries/'),'HentaiRead: unexpected image host')
-    local path=url:match('^[^?#]+'):lower()
-    if path:match('%.webp$') or path:match('%.avif$') then return U.image(url,P.Link..'/') end
-    return {Link=url,Header1='Referer: '..P.Link..'/',Header2='Accept-Encoding: identity'}
+    return U.image(url,P.Link..'/')
 end
 
 local function coverLink(url)
-    -- A missing image gateway must not prevent opening a gallery from the catalogue.
+    -- An invalid cover URL must not prevent opening a gallery from the catalogue.
     local ok,link=pcall(imageLink,url)
     return ok and link or {}
 end
