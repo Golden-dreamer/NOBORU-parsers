@@ -1,4 +1,4 @@
-HentaiReadMoe=Parser:new('HentaiRead.moe','https://hentairead.moe','DIF','HENTAIREADMOE',3)
+HentaiReadMoe=Parser:new('HentaiRead.moe','https://hentairead.moe','DIF','HENTAIREADMOE',5)
 HentaiReadMoe.NSFW=true
 HentaiReadMoe.RandomBatchSize=1
 local P=HentaiReadMoe
@@ -70,8 +70,15 @@ end
 
 local function imageLink(url)
     assert(type(url)=='string' and url:match('^https://readimg%.site/galleries/'),'HentaiRead: unexpected image host')
-    if url:lower():match('%.webp[?]?') or url:lower():match('%.avif[?]?') then return U.image(url) end
+    local path=url:match('^[^?#]+'):lower()
+    if path:match('%.webp$') or path:match('%.avif$') then return U.image(url,P.Link..'/') end
     return {Link=url,Header1='Referer: '..P.Link..'/',Header2='Accept-Encoding: identity'}
+end
+
+local function coverLink(url)
+    -- A missing image gateway must not prevent opening a gallery from the catalogue.
+    local ok,link=pcall(imageLink,url)
+    return ok and link or {}
 end
 
 local function appendGallery(dest,url,seen)
@@ -79,7 +86,7 @@ local function appendGallery(dest,url,seen)
     if seen[url] then return false end
     seen[url]=true
     local data=galleryMetadata(url)
-    dest[#dest+1]=CreateManga(data.name,U.path(data.url),imageLink(data.image),P.ID,data.url)
+    dest[#dest+1]=CreateManga(data.name,U.path(data.url),coverLink(data.image),P.ID,data.url)
     return true
 end
 
@@ -101,7 +108,7 @@ local function appendCard(dest,block,url,seen)
     name=U.text(heading or name or '')
     assert(name~='' and cover,'HentaiRead: catalogue card metadata unavailable')
     seen[url]=true
-    dest[#dest+1]=CreateManga(name,U.path(url),imageLink(cover),P.ID,url)
+    dest[#dest+1]=CreateManga(name,U.path(url),coverLink(cover),P.ID,url)
     coroutine.yield(false)
 end
 

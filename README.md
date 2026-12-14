@@ -59,7 +59,7 @@ This repo is created to store parsers for NOBORU app on PS vita
   Manga = {
 	Name,      -- string Manga name
 	Link,      -- string Link to the manga format isn't important (variable for parser)
-	ImageLink, -- string Link to jpeg/png/bmp cover of manga
+	ImageLink, -- string Link to a JPEG, PNG, BMP, or GIF cover (GIF displayed as a still)
 	ParserID,  -- string Parser's Unique key (used in saves)
 	RawLink,   -- string Link for App (not important)
 	Data       -- table to store manga data (for parser or other) 
@@ -140,12 +140,14 @@ This repo is created to store parsers for NOBORU app on PS vita
   
   ---@param link string
   ---@param dest_table table
-  ---Converts `link` in image_link(jpeg/png/bmp) and saves into dest_table.Link
+  ---Resolves `link` to a JPEG, PNG, BMP, or GIF image and saves it in dest_table.Link
   function Parser:loadChapterPage(link, dest_table)
  
   ```
 
 ## Fork runtime extensions
+
+Image responses must contain actual JPEG, PNG, BMP, or GIF bytes; the URL suffix does not determine the format. The Vita decoder does not support WebP or AVIF natively. A parser may use an external converter that returns a supported format.
 
 The existing parser methods above still apply. Keep the single readable version of each parser in `parsers/`. The app downloads these same Lua files directly from `parsers/` on `master`; no minification, compilation or copy to another directory is needed. Preserve parser IDs and increment the parser version when changing its behavior.
 
@@ -181,4 +183,4 @@ Optional `Parser:getRandomManga(page, dest_table)` enables the Random mode. Retu
 
 Use Lua 5.3 for syntax checks. Respect the shared helpers' URL/POST length limits. JSON may arrive with a trailing NUL; the shared decoder handles this and uses byte offsets despite NOBORU's UTF-8 `string.sub` override.
 
-Image bytes must be supported by the existing runtime (e.g. JPEG/PNG). `U.image` is a URL for the separate server-side WebP-to-JPEG gateway, not an on-device decoder. Check magic bytes and content encoding: a `.jpg` response can still contain gzip or HTML.
+Image bytes must be supported by the runtime. `U.image(url, referer)` returns a direct image request for WebP-capable clients, using the parser's Referer. Older clients and explicit `.avif` URLs retain the legacy converter route. Check magic bytes and content encoding: a `.jpg` response can still contain WebP, gzip or HTML.

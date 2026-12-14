@@ -1,4 +1,4 @@
-nhentai = Parser:new("nhentai", "https://nhentai.to", "DIF", "NHENTAI", 9)
+nhentai = Parser:new("nhentai", "https://nhentai.to", "DIF", "NHENTAI", 11)
 
 nhentai.NSFW = true
 local U=NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
@@ -47,7 +47,7 @@ function nhentai:getManga(link, dt)
    local cover=U.attr(image,'data%-src') or U.attr(image,'src')
    if path and name and cover and not cover:find('^data:') then
     local raw=U.absolute(self.Link..'/',path)
-    dt[#dt+1]=CreateManga(U.text(name),U.path(raw),U.image(U.absolute(link,cover)),self.ID,raw)
+    dt[#dt+1]=CreateManga(U.text(name),U.path(raw),U.image(U.absolute(link,cover),self.Link..'/'),self.ID,raw)
     dt.NoPages=false
     coroutine.yield(false)
    end
@@ -77,7 +77,8 @@ local function pageCount(value)
 end
 
 function nhentai:searchManga(search,page,dt,tags)
- local tag=filterValue(self,tags,'Теги')
+ local selected=(tags or {})['Теги'] or {}
+ local included,excluded=selected.include or {},selected.exclude or {}
  local group=filterValue(self,tags,'Группы')
  local language=filterValue(self,tags,'Язык')
  local sort=filterValue(self,tags,'Сортировка')
@@ -85,30 +86,26 @@ function nhentai:searchManga(search,page,dt,tags)
  local minimum=pageCount(filterValue(self,tags,'Мин. страниц'))
  local maximum=pageCount(filterValue(self,tags,'Макс. страниц'))
  assert(minimum=='' or maximum=='' or tonumber(minimum)<=tonumber(maximum),'nhentai: minimum pages exceeds maximum pages')
- local excluded={}
- for _,filter in ipairs(self.Filters or {}) do
-  if filter.Name=='Исключить теги' then
-   for _,name in ipairs(tags and tags[filter.Name] or {}) do
-    local value=filter.Values[name]
-    if value and value~='' then excluded[#excluded+1]=value end
-   end
-  end
- end
  local blank=search:gsub('[+%s]','')==''
- assert(tag=='' or group=='','nhentai: choose either a tag or a group')
- if tag~='' or group~='' then
-  assert(blank,'nhentai: clear text search to browse a tag or group')
-  assert(language=='' and minimum=='' and maximum=='' and #excluded==0 and sort=='relevance',
-   'nhentai: site ignores advanced filters on tag/group pages; clear them or use text search')
-  local kind=tag~='' and 'tag' or 'group'
-  self:getManga(self.Link..'/'..kind..'/'..(tag~='' and tag or group)..'/?page='..page,dt)
- elseif blank then
-  assert(minimum=='' and maximum=='' and #excluded==0 and sort=='relevance',
-   'nhentai: enter search text to use page, exclusion or sorting filters')
+ local advanced=minimum~='' or maximum~='' or #excluded>0 or sort~='relevance'
+ if group~='' then
+  assert(blank and #included==0 and not advanced and language=='',
+   'nhentai: site ignores other filters on group pages; clear them or deselect the group')
+  self:getManga(self.Link..'/group/'..group..'/?page='..page,dt)
+ elseif blank and #included==1 and not advanced and language=='' then
+  local slug=filterValue(self,{['Теги']=included[1]},'Теги')
+  assert(slug~='','nhentai: tag unavailable; select it again')
+  self:getManga(self.Link..'/tag/'..slug..'/?page='..page,dt)
+ elseif blank and #included==0 and not advanced then
   if language~='' then self:getManga(self.Link..'/language/'..language..'/?page='..page,dt)
   else self:getPopularManga(page,dt) end
  else
-  local link=self.Link..'/search?q='..search..'&sort='..U.encode(sort)..'&lang='..U.encode(language)
+  -- The site's combined search takes positive terms in q and excluded tag names separately.
+  local terms={}
+  if not blank then terms[#terms+1]=search:gsub('%%%%','%%') end
+  for _,name in ipairs(included) do terms[#terms+1]=U.encode(name) end
+  local query=#terms>0 and table.concat(terms,'+') or U.encode('*')
+  local link=self.Link..'/search?q='..query..'&sort='..U.encode(sort)..'&lang='..U.encode(language)
   link=link..'&min_pages='..minimum..'&max_pages='..maximum..'&exclude='..U.encode(table.concat(excluded,','))..'&page='..page
   self:getManga(link,dt)
  end
@@ -168,7 +165,7 @@ end
 function nhentai:loadChapterPage(link, dt)
 	local image = U.request(link):match('image%-container".-src="(%S-)"')
 	assert(image, "nhentai: page image not found")
-	dt.Link = U.image(U.absolute(link, image))
+	dt.Link = U.image(U.absolute(link, image), self.Link .. "/")
 end
 
 local function directorySearch(self,directory,kind)
@@ -272,19 +269,13 @@ end
 function nhentai:prepareFilters()
  local html=U.request(self.Link..'/search?q=')
  local tags=directorySearch(self,'tags','tag')
- local function excluded(query)
-  local result={}
-  for _,entry in ipairs(tags(query)) do result[#result+1]={Name=entry.Name,Value=entry.Name} end
-  return result
- end
  local groups=directorySearch(self,'groups','group')
  self.Filters={
-  directoryFilter('Теги','Любой тег',tags),
+  directoryFilter('Теги',nil,tags,'checkcross'),
   directoryFilter('Группы','Любая группа',groups),
   selectFilter(html,'lang','Язык',{['']='Любой язык',japanese='Японский',english='Английский',chinese='Китайский',korean='Корейский'}),
   selectFilter(html,'sort','Сортировка',{relevance='По соответствию',newest='Сначала новые',['most-favorited']='По избранному',['most-liked']='По лайкам'}),
-  numericFilter('Мин. страниц'),numericFilter('Макс. страниц'),
-  directoryFilter('Исключить теги',nil,excluded,'check')
+  numericFilter('Мин. страниц'),numericFilter('Макс. страниц')
  }
 end
 
@@ -295,6 +286,6 @@ function nhentai:getRandomManga(page,dt)
  local name=html:match('<h1[^>]*>(.-)</h1>')
  local cover=html:match('id="cover".-<img[^>]-src="([^"]+)"')
  assert(link and name and cover,'nhentai: random gallery not found')
- dt[#dt+1]=CreateManga(U.text(name),U.path(link),U.image(U.absolute(self.Link..'/',cover)),self.ID,link)
+ dt[#dt+1]=CreateManga(U.text(name),U.path(link),U.image(U.absolute(self.Link..'/',cover),self.Link..'/'),self.ID,link)
  dt.NoPages=true
 end

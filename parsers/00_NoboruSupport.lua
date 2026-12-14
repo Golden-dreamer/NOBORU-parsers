@@ -530,12 +530,16 @@ end
 
 -- Image conversion endpoint: same host as the configured forward proxy, port 8182.
 -- An explicit NoboruImageGateway URL can override this for a different server.
-function U.image(url)
+function U.image(url,referer)
+ local path=url:match('^[^?#]+')
+ if ImageFormats and ImageFormats.webp and referer and path and not path:lower():match('%.avif$') then
+  return {Link=url,Header1='Referer: '..referer,Header2='Accept-Encoding: identity'}
+ end
  local endpoint=NoboruImageGateway
  if not endpoint then
-  assert(Settings.UseProxy,"nhentai: enable the proxy or configure NoboruImageGateway")
+  assert(Settings.UseProxy,"Parser: enable the proxy or configure NoboruImageGateway")
   local host=(Settings.ProxyIP or ""):gsub("^%w+://",""):gsub("/+$","")
-  assert(host~="" and not host:find("[/@]"),"nhentai: invalid proxy host")
+  assert(host~="" and not host:find("[/@]"),"Parser: invalid proxy host")
   endpoint="http://"..host..":8182/image"
  end
  return endpoint.."?url="..U.encode(url:gsub("%%%%","%%"))
