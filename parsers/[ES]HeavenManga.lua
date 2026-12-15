@@ -1,4 +1,6 @@
-HeavenManga = Parser:new("HeavenManga", "https://heavenmanga.com", "ESP", "HEAVENMANGAESP", 3)
+HeavenManga = Parser:new("HeavenManga", "https://heavenmanga.com", "ESP", "HEAVENMANGAESP", 4)
+
+local U = NoboruSupport
 
 HeavenManga.NSFW = true
 
@@ -215,30 +217,37 @@ function HeavenManga:searchManga(search, page, dt)
 end
 
 function HeavenManga:getChapters(manga, dt)
-	local content =
-		downloadContent(
-		{
-			Link = self.Link .. manga.Link,
-			Header1 = "X-Requested-With: XMLHttpRequest"
-		}
-	)
 	local t = {}
-	for Link, Name in content:gmatch('"slug":"([^"]-)".-<i>%s*([^<]-)%s*<\\/i>') do
-		t[#t + 1] = {
-			Name = Name,
-			Link = "/" .. Link,
-			Pages = {},
-			Manga = manga
-		}
-	end
+	local start, length = 0, 50
+	local seen = {}
+	repeat
+		-- The title page uses server-side DataTables. Bound each response rather than downloading every row at once.
+		local content = downloadContent({
+			Link = self.Link .. manga.Link .. "?start=" .. start .. "&length=" .. length,
+			Header1 = "X-Requested-With: XMLHttpRequest"
+		})
+		local ok, result = pcall(U.decodeJSON, content)
+		if not ok or type(result.data) ~= "table" or #result.data == 0 then break end
+		local previousCount = #t
+		for _, row in ipairs(result.data) do
+			if type(row.slug) == "string" and row.slug ~= "" and not seen[row.slug] then
+				seen[row.slug] = true
+				local label = type(row.number) == "string" and row.number:match("<i>%s*([^<]-)%s*</i>")
+				t[#t + 1] = {Name = U.text(label or row.slug), Link = "/" .. row.slug, Pages = {}, Manga = manga}
+			end
+		end
+		if #t == previousCount then break end
+		start = start + #result.data
+	until start >= (tonumber(result.recordsFiltered) or start)
 	table.sort(
 		t,
 		function(a, b)
 			local num1 = tonumber(a.Name:match("([0-9.,]*)$") or "")
 			local num2 = tonumber(b.Name:match("([0-9.,]*)$") or "")
-			if num1 ~= nil and num2 ~= nil then
+			if num1 ~= nil and num2 ~= nil and num1 ~= num2 then
 				return num1 < num2
 			end
+			if (num1 ~= nil) ~= (num2 ~= nil) then return num1 ~= nil end
 			return (a.Name < b.Name)
 		end
 	)
@@ -249,10 +258,12 @@ end
 
 function HeavenManga:prepareChapter(chapter, dt)
 	local content = downloadContent(self.Link .. chapter.Manga.Link .. chapter.Link)
-	local leer = content:match('leer" rel="nofollow" href="[^"]-(/manga/leer/[^"]-)"') or ""
-	content = downloadContent(self.Link .. leer)
-	for Link in content:gmatch('"imgURL":"([^"]-)%s-"') do
-		dt[#dt + 1] = Link
+	local button = content:match('<a%s+[^>]-id="leer"[^>]*>')
+	local href = button and U.attr(button, "href")
+	if not href or href == "" then return end
+	content = downloadContent(U.absolute(self.Link, href))
+	for Link in content:gmatch('"imgURL"%s*:%s*"([^"]+)"') do
+		dt[#dt + 1] = U.absolute(self.Link, Link)
 	end
 end
 

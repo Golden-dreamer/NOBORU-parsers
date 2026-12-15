@@ -1,4 +1,4 @@
-MangaOneLove=Parser:new("MangaOneLove","https://mangaonelove.website","RUS","MANGAONELOVERU",5)
+MangaOneLove=Parser:new("MangaOneLove","https://mangaonelove.website","RUS","MANGAONELOVERU",6)
 local U=NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
 local nonce
 local function searchPage()
@@ -13,6 +13,7 @@ local function post(action,body,raw)
   local content=U.request({Link=MangaOneLove.Link.."/wp-admin/admin-ajax.php",HttpMethod=POST_METHOD,
    PostData="action="..action.."&nonce="..nonce.."&"..body})
   if raw then
+   content=content:gsub('^\239\187\191','')
    if content:match('^%s*{%s*"success"%s*:%s*true') then return content end
   else
    local result=U.decodeJSON(content)
@@ -95,19 +96,36 @@ function MangaOneLove:getPopularManga(page,dt) catalogue(self,page,dt,"rating") 
 function MangaOneLove:getLatestManga(page,dt) catalogue(self,page,dt,"modified") end
 function MangaOneLove:getAZManga(page,dt) catalogue(self,page,dt,"title") end
 function MangaOneLove:searchManga(search,page,dt,tags) catalogue(self,page,dt,"relevance",search,tags) end
+local function readerRequest(self,url,body)
+ return U.requestJSON({Link=self.Link..'/wp-admin/admin-ajax.php',HttpMethod=POST_METHOD,
+  PostData=body,Header1='X-Requested-With: XMLHttpRequest',Header2='Referer: '..url})
+end
 function MangaOneLove:getChapters(manga,dt)
  local url=self.Link.."/manga/"..manga.Link.."/"
  local html=U.request(url)
  dt.Description=U.text(html:match('class="summary__content[^>]*>(.-)</div>') or '')
  local chapters={};local seen={}
- for tag,body in html:gmatch('(<a[^>]+>)(.-)</a>') do
-  if (U.attr(tag,"class") or ''):find('chapter%-item') then
-   local link=U.attr(tag,"href")
-   local name=body:match('class="chapter%-number">(.-)</span>') or body
-   if link and not seen[link] then
-    seen[link]=true
-    chapters[#chapters+1]={Name=U.text(name),Link=U.path(link),Pages={},Manga=manga}
+ local function collect(content)
+  for tag,body in content:gmatch('(<a[^>]+>)(.-)</a>') do
+   if (U.attr(tag,"class") or ''):find('chapter%-item') then
+    local link=U.attr(tag,"href")
+    local name=body:match('class="chapter%-number">(.-)</span>') or body
+    if link and not seen[link] then
+     seen[link]=true
+     chapters[#chapters+1]={Name=U.text(name),Link=U.path(link),Pages={},Manga=manga}
+    end
    end
+  end
+ end
+ collect(html)
+ if #chapters==0 then
+  local container=html:match('(<div[^>]+id="chapters%-list%-container"[^>]*>)')
+  local mangaId=container and U.attr(container,'data%-manga%-id')
+  local template=html:match('var%s+mangaTemplate%s*=%s*(%b{})%s*;')
+  local token=template and U.decodeJSON(template).nonce
+  if mangaId and mangaId:match('^%d+$') and type(token)=='string' then
+   local result=readerRequest(self,url,'action=manga_get_chapters_ajax&manga_id='..mangaId..'&order=desc&nonce='..U.encode(token))
+   if result.success and type(result.data)=='table' and type(result.data.html)=='string' then collect(result.data.html) end
   end
  end
  assert(#chapters>0,"MangaOneLove: chapter list not found")
@@ -141,10 +159,27 @@ end
 function MangaOneLove:loadChapterPage(link,dt)
  if type(link)=="table" then dt.Link=link;return end
  local html=U.request(link)
+ local page=link:match('/stranica%-(%d+)/?$')
  for tag in html:gmatch('<img[^>]+>') do
-  if U.attr(tag,"id")=="manga-image" then
-   dt.Link={Link=U.absolute(link,U.attr(tag,"src")):gsub('^http:','https:'),Header1="Referer: "..link}
+  local src=U.attr(tag,"src")
+  if src and (U.attr(tag,"id")=="manga-image" or (page and U.attr(tag,'data%-page')==page and (U.attr(tag,'class') or ''):find('feed%-page__image'))) then
+   dt.Link={Link=U.absolute(link,src):gsub('^http:','https:'),Header1="Referer: "..link}
    return
+  end
+ end
+ local meta=html:match('var%s+mrpData%s*=%s*{([^}]+)')
+ if page and meta then
+  local mangaId=meta:match('mangaId:%s*(%d+)')
+  local volume=meta:match('volume:%s*[\'"]?([%d%.]+)')
+  local chapter=meta:match('chapter:%s*[\'"]?([%d%.]+)')
+  local token=meta:match('nonce:%s*[\'"]([^\'"]+)')
+  if mangaId and volume and chapter and token then
+   local result=readerRequest(self,link,'action=mrp_load_page&manga_id='..mangaId..'&volume='..volume..'&chapter='..chapter..'&page='..page..'&nonce='..U.encode(token))
+   local data=result.success and result.data
+   if type(data)=='table' and tonumber(data.current_page)==tonumber(page) and type(data.image_url)=='string' and data.image_url~='' then
+    dt.Link={Link=U.absolute(link,data.image_url):gsub('^http:','https:'),Header1='Referer: '..link}
+    return
+   end
   end
  end
  error("MangaOneLove: reader image not found")

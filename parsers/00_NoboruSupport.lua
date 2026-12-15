@@ -391,7 +391,7 @@ function json.decode(str)
   if type(str) ~= "string" then
     error("expected argument of type string, got " .. type(str))
   end
-  str = str:gsub("%z+$", "")
+  str = str:gsub("^\239\187\191", ""):gsub("%z+$", "")
   local res, idx = parse(str, next_char(str, 1, space_chars, true))
   idx = next_char(str, idx, space_chars, true)
   if idx <= #str then

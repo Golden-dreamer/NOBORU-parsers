@@ -1,4 +1,4 @@
-NineHentai = Parser:new("NineHentai", "https://9hentai.to", "DIF", "NINEHENTAIEN", 7)
+NineHentai = Parser:new("NineHentai", "https://9hentai.to", "DIF", "NINEHENTAIEN", 8)
 
 NineHentai.NSFW = true
 
@@ -3110,13 +3110,14 @@ function NineHentai:getManga(mode, page, dt, search, tags)
 		local exclude = ""
 		local sort = 4
 		if tags then
+			local selected = tags["Tags"] or {}
 			local initems = {}
-			for k, v in pairs(tags["Tags"].include) do
+			for _, v in pairs(selected.include or {}) do
 				initems[#initems + 1] = '{"id":' .. self.Keys[v] .. ',"name":"' .. v .. '","description":null,"type":1}'
 			end
 			include = table.concat(initems, ",")
 			local exitems = {}
-			for k, v in pairs(tags["Tags"].exclude) do
+			for _, v in pairs(selected.exclude or {}) do
 				exitems[#exitems + 1] = '{"id":' .. self.Keys[v] .. ',"name":"' .. v .. '","description":null,"type":1}'
 			end
 			exclude = table.concat(exitems, ",")

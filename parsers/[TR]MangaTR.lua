@@ -1,7 +1,9 @@
 if Settings.Version > 0.32 then
-	MangaTR = Parser:new("MangaTR", "https://manga-tr.com", "TUR", "MANGATRTR")
+	MangaTR = Parser:new("MangaTR", "https://manga-tr.com", "TUR", "MANGATRTR", 1)
 
+	-- The paginated catalogue works, but the chapter reader has not been verified.
 	MangaTR.Disabled = true
+	local U = NoboruSupport
 
 	local notify = false
 
@@ -41,27 +43,26 @@ if Settings.Version > 0.32 then
 
 	function MangaTR:getManga(link, dest_table)
 		local content = downloadContent(link)
-		local t = dest_table
-		local done = true
-		for ImageLink, Link, Name in content:gmatch('media%-object img.-src="(%S-)".-href="(%S-)">([^<]-)<') do
-			local manga = CreateManga(stringify(Name), Link, ImageLink:find("^http") and ImageLink or self.Link .. "/" .. ImageLink, self.ID, self.Link .. "/" .. Link)
-			if manga then
-				t[#t + 1] = manga
-				done = false
+		for anchor, cover in content:gmatch('(<a%s+[^>]-class="media%-card__cover%-link"[^>]*>)(.-)</a>') do
+			local href = U.attr(anchor, "href")
+			local img = cover:match('<img%s+[^>]*>') or ""
+			local image, name = U.attr(img, "src"), U.attr(img, "alt")
+			if href and image and name then
+				local manga = CreateManga(U.text(name), href, U.absolute(self.Link .. "/", image), self.ID, U.absolute(self.Link .. "/", href))
+				if manga then dest_table[#dest_table + 1] = manga end
+				coroutine.yield(false)
 			end
-			coroutine.yield(false)
 		end
-		if done then
-			t.NoPages = true
-		end
+		local pager = content:match('<div class="pagination%-wrap">(.-)</div>') or ""
+		dest_table.NoPages = #dest_table == 0 or not pager:match('>%s*›%s*</a>')
 	end
 
 	function MangaTR:getPopularManga(page, dest_table)
-		self:getManga(self.Link .. "/manga-list.html?listType=pagination&page=" .. page .. "&durum=&ceviri=&yas=&icerik=&artist=&author=&name=&tur=&sort=views&sort_type=DESC", dest_table)
+		self:getManga(self.Link .. "/manga-list-sayfala.html?sort=views&sort_type=DESC&page=" .. page, dest_table)
 	end
 
 	function MangaTR:getLatestManga(page, dest_table)
-		self:getManga(self.Link .. "/manga-list.html?listType=pagination&page=" .. page .. "&durum=&ceviri=&yas=&icerik=&artist=&author=&name=&tur=&sort=last_update&sort_type=DESC", dest_table)
+		self:getManga(self.Link .. "/manga-list-sayfala.html?sort=last_update&sort_type=DESC&page=" .. page, dest_table)
 	end
 
 	if not u8c then

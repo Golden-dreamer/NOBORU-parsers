@@ -1,10 +1,6 @@
---[[
-	Links structure
-	https://raw.senmanga.com/Kingdom 		=>	Manga.Link = Kingdom
-	https://raw.senmanga.com/Kingdom/VOLUME_28 	=>	Chapter.Link = VOLUME_28
---]]
+SenManga = Parser:new("SenManga", "https://raw.senmanga.com", "JAP", "SENGMANGAJAP", 4)
 
-SenManga = Parser:new("SenManga", "https://raw.senmanga.com", "JAP", "SENGMANGAJAP", 3)
+local U = NoboruSupport
 
 SenManga.Filters = {
 	{
@@ -136,7 +132,15 @@ function SenManga:getManga(link, dt, page, search)
 end
 
 function SenManga:getPopularManga(page, dt)
-	self:getManga(self.Link .. "/directory/popular?page=" .. page, dt, page)
+	local result = U.requestJSON(self.Link .. "/api/directory?order=popular&page=" .. page)
+	assert(type(result.series) == "table", "SenManga: directory API returned no series list")
+	for _, item in ipairs(result.series) do
+		if item.slug and item.title and item.cover then
+			dt[#dt + 1] = CreateManga(item.title, item.slug, U.absolute(self.Link, item.cover), self.ID, self.Link .. "/manga/" .. item.slug)
+			coroutine.yield(false)
+		end
+	end
+	dt.NoPages = #dt == 0 or page >= (tonumber(result.totalPages) or page)
 end
 
 function SenManga:getLatestManga(page, dt)
@@ -149,38 +153,36 @@ function SenManga:searchManga(search, page, dt, tags)
 	local order = ""
 	local type = ""
 	if tags then
-		order = self.Orders[tags["Order by"]] == "All" and "" or self.Orders[tags["Order by"]]
-		for _, v in ipairs(tags["Genre"]) do
+		order = self.Orders[tags["Order by"]] or ""
+		for _, v in ipairs(tags["Genre"] or {}) do
 			include = include .. "&genre%%5B%%5D=" .. v:gsub(" ", "+")
 		end
-		status = tags["Status"] == "All" and "" or tags["Status"]
-		type = tags["Type"] == "All" and "" or tags["Type"]
+		status = tags["Status"] ~= "All" and tags["Status"] or ""
+		type = tags["Type"] ~= "All" and tags["Type"] or ""
 	end
 	self:getManga(self.Link .. "/search?s=" .. search .. "&author=&artist=" .. include .. "&status=" .. status .. "&released=&type="..type.."&page=" .. page .. "&order=" .. order, dt, page, true)
 end
 
 function SenManga:getChapters(manga, dt)
-	local content = downloadContent(self.Link .. "/" .. manga.Link)
-	local description = (content:match('<div class="summary">(.-)</div>') or ""):gsub("<br>","\n"):gsub("<.->",""):gsub("\n+","\n"):gsub("^%s+",""):gsub("%s+$","")
-	dt.Description = stringify(description)
-	local t = {}
-	for Link, Name in content:gmatch('<li class="">.-href="[^"]-/([^/"]-)" class="series">%s*(.-)%s*</a>') do
-		t[#t + 1] = {
-			Name = stringify(Name),
-			Link = Link,
+	local result = U.requestJSON(self.Link .. "/api/manga/" .. U.encode(manga.Link))
+	assert(type(result.chapterList) == "table", "SenManga: API returned no chapter list")
+	dt.Description = U.text(result.description)
+	for i = #result.chapterList, 1, -1 do
+		local item = result.chapterList[i]
+		dt[#dt + 1] = {
+			Name = item.title,
+			Link = item.url,
 			Pages = {},
 			Manga = manga
 		}
 	end
-	for i = #t, 1, -1 do
-		dt[#dt + 1] = t[i]
-	end
 end
 
 function SenManga:prepareChapter(chapter, dt)
-	local content = downloadContent(self.Link .. "/" .. chapter.Manga.Link .. "/" .. chapter.Link)
-	for i = 1, tonumber(content:match("</select> of (%d*)") or 0) do
-		dt[#dt + 1] = self.Link .. "/viewer/" .. chapter.Manga.Link .. "/"  .. chapter.Link .. "/" .. i
+	local result = U.requestJSON(self.Link .. "/api/read/" .. U.encode(chapter.Manga.Link) .. "/" .. U.encode(chapter.Link))
+	assert(type(result.pages) == "table", "SenManga: reader API returned no page list")
+	for _, url in ipairs(result.pages) do
+		dt[#dt + 1] = U.absolute(self.Link, url)
 	end
 end
 

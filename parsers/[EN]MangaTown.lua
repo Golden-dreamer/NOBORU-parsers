@@ -1,4 +1,4 @@
-MangaTown = Parser:new("MangaTown", "https://www.mangatown.com", "ENG", "MANGATOWNEN", 4)
+MangaTown = Parser:new("MangaTown", "https://www.mangatown.com", "ENG", "MANGATOWNEN", 5)
 
 MangaTown.Filters = {
 	{
@@ -248,5 +248,8 @@ function MangaTown:prepareChapter(chapter, dt)
 end
 
 function MangaTown:loadChapterPage(link, dt)
-	dt.Link = {Link = downloadContent(link):match('img src="//([^"]-)"'), Header1 = "Referer: https://www.mangatown.com"}
+	local image = downloadContent(link):match('img src="(//[^"]+)"')
+	if image then
+		dt.Link = {Link = "https:" .. image, Header1 = "Referer: https://www.mangatown.com"}
+	end
 end

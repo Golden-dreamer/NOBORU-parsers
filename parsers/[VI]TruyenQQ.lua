@@ -32,11 +32,16 @@ if Settings.Version > 0.35 then
 		while Threads.check(file) do
 			coroutine.yield(false)
 		end
+		local content = file.string or ""
+		-- A missing response or a page without the existing cookie must not trigger a retry.
 		if not cookie then
-			cookie = file.string:match('document%.cookie%s-=%s-"(.-)"')
-			return downloadContent(link)
+			local value = content:match('document%.cookie%s-=%s-"(.-)"')
+			if value and value ~= "" then
+				cookie = value
+				return downloadContent(link)
+			end
 		end
-		return file.string or ""
+		return content
 	end
 
 	function TruyenQQ:getManga(link, dt)

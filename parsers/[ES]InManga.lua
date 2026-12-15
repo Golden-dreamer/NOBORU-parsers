@@ -1,4 +1,5 @@
-InManga = Parser:new("InManga", "https://inmanga.com", "ESP", "INMANGASPA", 4)
+InManga = Parser:new("InManga", "https://inmanga.com", "ESP", "INMANGASPA", 5)
+local U = NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
 
 InManga.Filters = {
 	{
@@ -213,7 +214,7 @@ function InManga:getManga(post, dt)
 	dt.NoPages = true
 	for Link, Name, ImageLink in content:gmatch('href="(/ver/manga/[^"]-)".-</em> (.-)</h4>.-data%-src="([^"]-)"') do
 		local link, id = Link:match("(.+)/(.-)$")
-		local manga = CreateManga(stringify(Name), link, self.Link .. ImageLink, self.ID, self.Link .. Link)
+		local manga = CreateManga(stringify(Name), link, U.absolute(self.Link .. "/", ImageLink), self.ID, self.Link .. Link)
 		if manga then
 			manga.Data = {
 				id = id
@@ -292,9 +293,10 @@ local image_server_link = "https://pack-yak.intomanga.com"
 function InManga:prepareChapter(chapter, dt)
 	local content = downloadContent(self.Link .. "/chapter/chapterIndexControls?identification=" .. chapter.Link)
 	local manga_title = chapter.Manga.Link:match(".+/(.-)$")
+	local chapter_number = tostring(chapter.Name):gsub("^Capítulo ", "")
 	content = content:match("<select[^>]-PageList.-</select>") or ""
 	for Link, Num in content:gmatch('value="([^"]-)">(.-)<') do
-		dt[#dt + 1] = image_server_link .. "/images/manga/" .. manga_title .. "/chapter/" .. chapter.Name .. "/page/" .. Num .. "/" .. Link
+		dt[#dt + 1] = image_server_link .. "/images/manga/" .. manga_title .. "/chapter/" .. chapter_number .. "/page/" .. Num .. "/" .. Link
 	end
 end
 
