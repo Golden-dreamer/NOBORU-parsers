@@ -1,41 +1,56 @@
 # NOBORU - Parsers
 This repo is created to store parsers for NOBORU app on PS vita
 ## Supported Parsers: 
-|     Different     |         Russian         |      English      |     Japan     |      Spanish       |    Portuguese    |      French       |     Turkish     |    Italian    | Vietnamese  |    Polish     |   German   |  Brazil   | Indonesian  |     Korean     |      Thai      | Arab  |
-| :---------------: | :---------------------: | :---------------: | :-----------: | :----------------: | :--------------: | :---------------: | :-------------: | :-----------: | :---------: | :-----------: | :--------: | :-------: | :---------: | :------------: | :------------: | :---: |
-|     MangaDex      |      ~~ReadManga~~      |   ~~MangaHub~~    |   SenManga    |    ~~LeoManga~~    |  ~~Animaregia~~  |   ~~LelScanVF~~   | ~~Mabushimajo~~ | ~~MangaEden~~ |  TruyenQQ   | Phoenix-Scans | NineManga  | NineManga | ~~Komikid~~ | ~~manatoki95~~ |   NiceOppai    | Onma  |
-|   ~~Bato.to*~~    |       МангаПоиск        |  ~~MangaReader~~  | ~~Manga1000~~ |      InManga       |   UnionMangas    |      ScanFR       |   ~~Puzzmos~~   |   NineManga   | TruyengiHot |               | Wie Manga! |           |             |                |    Oremanga    |       |
-| ~~LoveHug (RAW)~~ |      ~~MintManga~~      |  ~~MangaPanda~~   |               |    ~~Submanga~~    | ~~GoldenMangas~~ |     NineManga     |   ~~MangaTR~~   |               |             |               |            |           |             |                | CartoonClub-TH |       |
-|  RawDevArt (RAW)  |      ~~SelfManga~~      |     MangaTown     |               |     NineManga      |   ~~BRMangas~~   |                   |    SeriManga    |               |             |               |            |           |             |                |                |       |
-|                   | Desu (broken covers :C) |   ~~MangaOwl~~    |               |    HeavenManga     |                  |                   |   MangaDenizi   |               |             |               |            |           |             |                |                |       |
-|                   |        NineManga        | ReadComicsOnline  |               | ~~TumangaOnline~~  |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |      MangaOneLove       |   MangaKakalot    |               |   ~~MangaDoor~~    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |       Манга-Тян!        |     MangaNelo     |               |    MangaLibros     |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |       MangaHubRu        |    ~~VLComic~~    |               |   ~~LeoMangas~~    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |                         |   ~~MangaEden~~   |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |                         |     NineManga     |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |                         |   ~~MangaSee~~    |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |                         |    XoXoComics     |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |                         | ReadComicOnlineTo |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |                         |   ~~Mangafast~~   |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |                         | ~~Reaper Scans~~  |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|                   |                         |    ReadM (50%)    |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|     **NSFW**      |        **NSFW**         |     **NSFW**      |   **NSFW**    |      **NSFW**      |     **NSFW**     |     **NSFW**      |    **NSFW**     |   **NSFW**    |  **NSFW**   |   **NSFW**    |  **NSFW**  | **NSFW**  |  **NSFW**   |    **NSFW**    |    **NSFW**    |       |
-|      nhentai      |        Nude-Moon        |     PervEden      |               |    DoujinHentai    |                  | Histoire d'Hentai |                 |   PervEden    |             |               |            |           |             |                |                |       |
-|    HentaiRead     |      ~~AllHentai~~      |  ~~HentaiCafe~~   |               | VerComicsPorno.xxx |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-|      9hentai      |        Яой-Тян!         |  MyHentaiGallery  |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
-| ~~Hentai Shark~~  |       Хентай-Тян!       |     Hentai20      |               |                    |                  |                   |                 |               |             |               |            |           |             |                |                |       |
+| Different | Russian | English | Japan | Spanish | Portuguese | French | Turkish | Italian | Vietnamese | Polish | German | Brazil | Indonesian | Korean | Thai | Arab |
+| :---------------------------: | :------------------: | :-------------------: | :-----------: | :-------------------: | :--------------: | :-------------------: | :-------------: | :-----------------: | :-------------: | :---------------: | :-----------------------: | :------------------: | :---------: | :------: | :----------------: | :------: |
+|  | Desu | ~~MangaEden English~~ | ~~Manga1000~~ | InManga (?) | ~~Animeregia~~ | ~~LELSCAN-VF~~ | ~~Mabushimajo~~ | ~~MangaEden Italy~~ | ~~TruyengiHot~~ | Phoenix Scans [CF] | ~~NineManga Deutschland~~ | ~~NineManga Brazil~~ | ~~Komikid~~ | ~~마나토끼~~ | CartoonClub-TH [CF] | ~~Onma~~ |
+|  | MangaHub (Русский) | ~~Mangafast~~ | SenManga (?) | ~~LeoManga~~ | ~~BRMangas~~ | ~~ScanFR~~ | ~~MangaDenizi~~ | ~~NineManga Italy~~ | TruyenQQ [429] |  | ~~Wie Manga!~~ |  |  |  | NiceOppai |  |
+|  | MangaOneLove | ~~MangaHub~~ |  | ~~LeoMangas~~ | ~~GoldenMangas~~ |  | ~~MangaTR~~ |  |  |  |  |  |  |  | ~~Oremanga~~ |  |
+| ~~Bato.TO~~ | ~~MintManga~~ | ~~MangaKakalot~~ |  | ~~MangaDoor~~ | ~~UnionMangas~~ |  | ~~Puzzmos~~ |  |  |  |  |  |  |  |  |  |
+| ~~LoveHug~~ | ~~NineManga Россия~~ | ~~MangaNelo~~ |  | ~~MangaLibros~~ |  |  | ~~SeriManga~~ |  |  |  |  |  |  |  |  |  |
+| MangaDex (?) | ~~ReadManga~~ | ~~MangaOwl~~ |  | ~~NineManga Español~~ |  |  |  |  |  |  |  |  |  |  |  |  |
+| RawDevArt (RAW) [untested] | ~~SelfManga~~ | ~~MangaPanda~~ |  | ~~Submanga~~ |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | Манга-Тян! (?) | ~~MangaReader~~ |  | ~~TumangaOnline~~ |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | МангаПоиск | ~~MangaSee~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | MangaTown (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | ~~NineManga English~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | ReadComicsOnline [CF] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | ~~Readm~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | ~~Reaper Scans~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | ~~VLComic~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | ~~XoXoComics~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | ReadComicOnlineTo [untested] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** |
+| ~~Hentai Shark~~ | ~~AllHentai~~ | ~~Hentai20~~ |  | HeavenManga (?) |  | ~~Histoire d'Hentai~~ |  | ~~PervEden Italy~~ |  |  |  |  |  |  |  |  |
+| HentaiRead [CF] | Nude-Moon (?) | ~~HentaiCafe~~ |  | ~~VerComicsPorno~~ |  |  |  |  |  |  |  |  |  |  |  |  |
+| HentaiRead.moe | ~~Хентай-Тян!~~ | ~~HentaiCafeV2 v2~~ |  | DoujinHentai [untested] |  |  |  |  |  |  |  |  |  |  |  |  |
+| nhentai | ~~Яой-Тян!~~ | MyHentaiGallery [CF] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ~~NineHentai~~ |  | ~~PervEden English~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-**Catalog works with option Preferred Language and deletes extra manga from it*<br>
-*strikethrough parsers don't work*
+Status is based on the 2026-12-15 desktop parser report, with targeted follow-up checks noted below. A successful sample does not certify every mode or PS Vita compatibility.
+
+- Unmarked: a catalogue, chapter and sample image format were verified. A range response may confirm the format without confirming the full download. Desu's search was also verified separately on saved site responses (20 results for `one`).
+- `(?)`: part of the reading flow worked, but at least one stage failed or remains unverified. **Strikethrough**: not working in the report; unavailable or parked domains are not repair targets.
+- `[untested]`: the harness did not reproduce the NOBORU runtime. ReadComicOnlineTo, DoujinHentai and RawDevArt pass Lua 5.3 syntax checks; their sites were not validated by that check.
+- `[429]`: rate limited in the report. `[CF]`: Cloudflare challenge.
+
+Connection timeouts are treated as unavailable for maintenance. HTTP 200 alone does not count: the configured Manga1000 and MangaEden addresses returned unrelated content, and the LoveHug address returned a differently branded catalogue. These legacy parsers were left untouched.
+
+Follow-up checks:
+
+- MangaTown and InManga now produce valid image URLs. Their CDN responses began with JPEG bytes but timed out before the images finished downloading. NiceOppai's catalogue, chapter pagination and page URLs were verified; a range request confirmed JPEG bytes, not a full download.
+- HeavenManga's search, chapter list and page URLs were verified; a range request confirmed JPEG bytes. Popular and genre listings were not restored. MangaOneLove's catalogue, filters, chapter list and full sample JPEG were verified after the BOM and reader fixes.
+- SenManga's popular catalogue, chapters and page URLs were verified; a range request confirmed WebP. Search, genre filtering and latest updates were not restored. MangaTR's catalogue pagination was repaired, but the parser remains disabled because its reader is not verified.
+- MangaDex's current API returned JSON (catalogue and tags verified; the legacy parser remains unavailable). Nude-Moon's catalogue parsed with the application's `AnsiToUtf8`; its reading flow wasn't rechecked.
+- NineHentai no longer crashes on an unfiltered search, but its API still returned HTML instead of catalogue data. TruyenQQ no longer crashes on an empty response; the live catalogue is still unavailable. The observed AllHentai and SelfManga redirects did not lead to usable catalogue responses.
 
 ## Requirements
   For better experience better to update SSL certificates see [iTLS-enso by SKGleba](https://github.com/SKGleba/iTLS-Enso)
   
   *be careful before installing*
 
-## Cloudflare-sites
-  Parsers in this folder will work if there is the way to bypass cloudflare with cURL or with sites that avoid cloudflare thing (that will never happen).
+## Cloudflare challenges
+The report encountered challenges on HentaiRead (not HentaiRead.moe), MyHentaiGallery, Phoenix Scans, ReadComicsOnline (not ReadComicOnlineTo), and CartoonClub-TH. These requests returned a challenge page instead of catalogue data; changing HTML selectors cannot fix that. No workaround is bundled.
 
 ## Manual Installation
   Throw `*.lua` file to `ux0:data/noboru/parsers/` and launch app
@@ -49,7 +64,7 @@ This repo is created to store parsers for NOBORU app on PS vita
   ```Lua
   ---@param Name string
   ---@param Link string
-  ---@param ImageLink string
+  ---@param ImageLink string|table
   ---@param ParserID string
   ---@param RawLink string
   ---@return Manga table
@@ -59,7 +74,7 @@ This repo is created to store parsers for NOBORU app on PS vita
   Manga = {
 	Name,      -- string Manga name
 	Link,      -- string Link to the manga format isn't important (variable for parser)
-	ImageLink, -- string Link to a JPEG, PNG, BMP, or GIF cover (GIF displayed as a still)
+	ImageLink, -- string or request table for the cover image
 	ParserID,  -- string Parser's Unique key (used in saves)
 	RawLink,   -- string Link for App (not important)
 	Data       -- table to store manga data (for parser or other) 
@@ -140,14 +155,14 @@ This repo is created to store parsers for NOBORU app on PS vita
   
   ---@param link string
   ---@param dest_table table
-  ---Resolves `link` to a JPEG, PNG, BMP, or GIF image and saves it in dest_table.Link
+  ---Resolves `link` to an image URL (or request table) and saves it in dest_table.Link
   function Parser:loadChapterPage(link, dest_table)
  
   ```
 
 ## Fork runtime extensions
 
-Image responses must contain actual JPEG, PNG, BMP, or GIF bytes; the URL suffix does not determine the format. The Vita decoder does not support WebP or AVIF natively. A parser may use an external converter that returns a supported format.
+Return the original image URL and any request headers the site needs. NOBORU decodes the response bytes, not the URL suffix. JPEG, PNG, BMP and GIF are supported; static WebP also works with a WebP-capable build, with no change to the parser interface.
 
 The existing parser methods above still apply. Keep the single readable version of each parser in `parsers/`. The app downloads these same Lua files directly from `parsers/` on `master`; no minification, compilation or copy to another directory is needed. Preserve parser IDs and increment the parser version when changing its behavior.
 
@@ -181,6 +196,6 @@ Optional `Parser:getRandomManga(page, dest_table)` enables the Random mode. Retu
 
 `00_NoboruSupport.lua` provides `request`, `requestJSON`, `decodeJSON`, text/URL helpers and the option-search helpers. Requests accept a URL or a task link table with headers, cookies and POST data. Returned page/image links can also be tables such as `{Link=url, Header1="Referer: ..."}`. Attribute names passed to `U.attr` are Lua patterns: escape hyphens, e.g. `data%-src`.
 
-Use Lua 5.3 for syntax checks. Respect the shared helpers' URL/POST length limits. JSON may arrive with a trailing NUL; the shared decoder handles this and uses byte offsets despite NOBORU's UTF-8 `string.sub` override.
+Use Lua 5.3 for syntax checks. Respect the shared helpers' URL/POST length limits. The shared JSON decoder accepts a leading UTF-8 BOM and trailing NUL bytes, and uses byte offsets despite NOBORU's UTF-8 `string.sub` override.
 
 `U.image(url, referer)` returns a request for the original URL with the parser's Referer. No image conversion service is required. Install a [WebP-capable NOBORU build](https://github.com/Golden-dreamer/NOBORU/releases) before refreshing catalogs that serve WebP. Older engines cannot display those images; AVIF and animated WebP are not supported. Check the response bytes: a `.jpg` URL can still serve WebP, gzip or HTML.
