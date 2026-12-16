@@ -170,7 +170,7 @@ end
 function MangaTown:getManga(link, dt)
 	local content = downloadContent(link)
 	dt.NoPages = true
-	for ImageLink, Link, Name in content:gmatch('cover".-src="([^"]-)".-href="([^"]-)" title="([^>]-)">') do
+	for Link, Name, ImageLink in content:gmatch('<a class="manga_cover" href="([^"]-)" title="([^>]-)">%s*<img src="([^"]-)"') do
 		dt[#dt + 1] = CreateManga(stringify(Name), Link, {Link = ImageLink, Header1 = "Referer: https://www.mangatown.com"}, self.ID, self.Link .. Link)
 		dt.NoPages = false
 		coroutine.yield(false)

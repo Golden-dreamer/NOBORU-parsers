@@ -3,38 +3,35 @@ This repo is created to store parsers for NOBORU app on PS vita
 ## Supported Parsers: 
 | Different | Russian | English | Japan | Spanish | Portuguese | French | Turkish | Italian | Vietnamese | Polish | German | Brazil | Indonesian | Korean | Thai | Arab |
 | :---------------------------: | :------------------: | :-------------------: | :-----------: | :-------------------: | :--------------: | :-------------------: | :-------------: | :-----------------: | :-------------: | :---------------: | :-----------------------: | :------------------: | :---------: | :------: | :----------------: | :------: |
-|  | Desu | ~~MangaEden English~~ | ~~Manga1000~~ | InManga (?) | ~~Animeregia~~ | ~~LELSCAN-VF~~ | ~~Mabushimajo~~ | ~~MangaEden Italy~~ | ~~TruyengiHot~~ | Phoenix Scans [CF] | ~~NineManga Deutschland~~ | ~~NineManga Brazil~~ | ~~Komikid~~ | ~~마나토끼~~ | CartoonClub-TH [CF] | ~~Onma~~ |
-|  | MangaHub (Русский) | ~~Mangafast~~ | SenManga (?) | ~~LeoManga~~ | ~~BRMangas~~ | ~~ScanFR~~ | ~~MangaDenizi~~ | ~~NineManga Italy~~ | TruyenQQ [429] |  | ~~Wie Manga!~~ |  |  |  | NiceOppai |  |
-|  | MangaOneLove | ~~MangaHub~~ |  | ~~LeoMangas~~ | ~~GoldenMangas~~ |  | ~~MangaTR~~ |  |  |  |  |  |  |  | ~~Oremanga~~ |  |
-| ~~Bato.TO~~ | ~~MintManga~~ | ~~MangaKakalot~~ |  | ~~MangaDoor~~ | ~~UnionMangas~~ |  | ~~Puzzmos~~ |  |  |  |  |  |  |  |  |  |
-| ~~LoveHug~~ | ~~NineManga Россия~~ | ~~MangaNelo~~ |  | ~~MangaLibros~~ |  |  | ~~SeriManga~~ |  |  |  |  |  |  |  |  |  |
-| MangaDex (?) | ~~ReadManga~~ | ~~MangaOwl~~ |  | ~~NineManga Español~~ |  |  |  |  |  |  |  |  |  |  |  |  |
-| RawDevArt (RAW) [untested] | ~~SelfManga~~ | ~~MangaPanda~~ |  | ~~Submanga~~ |  |  |  |  |  |  |  |  |  |  |  |  |
-|  | Манга-Тян! (?) | ~~MangaReader~~ |  | ~~TumangaOnline~~ |  |  |  |  |  |  |  |  |  |  |  |  |
-|  | МангаПоиск | ~~MangaSee~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | Desu |  | InManga (?) |  |  |  |  |  | Phoenix Scans [CF] | ~~NineManga Deutschland~~ | ~~NineManga Brazil~~ |  |  | CartoonClub-TH [CF] |  |  |  |
+|  | MangaHub (Русский) |  | SenManga (?) |  |  |  | ~~MangaDenizi~~ | ~~NineManga Italy~~ | TruyenQQ [429] |  |  |  |  |  | NiceOppai |  |
+|  | MangaOneLove |  |  |  |  |  | ~~MangaTR~~ |  |  |  |  |  |  |  | ~~Oremanga~~ |  |
+|  | ~~MintManga~~ |  |  | ~~MangaDoor~~ |  |  |  |  |  |  |  |  |  |  |  |
+| ~~LoveHug~~ | ~~NineManga Россия~~ | ~~MangaNelo~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| MangaDex (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | ~~SelfManga~~ | ~~MangaPanda~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | Манга-Тян! (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | МангаПоиск |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  | MangaTown (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  | ~~NineManga English~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  | ReadComicsOnline [CF] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  | ~~Readm~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  | ~~Reaper Scans~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  | ~~VLComic~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  | ~~XoXoComics~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  | ReadComicOnlineTo [untested] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | ~~ReadComicOnlineTo~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** |
-| ~~Hentai Shark~~ | ~~AllHentai~~ | ~~Hentai20~~ |  | HeavenManga (?) |  | ~~Histoire d'Hentai~~ |  | ~~PervEden Italy~~ |  |  |  |  |  |  |  |  |
-| HentaiRead [CF] | Nude-Moon (?) | ~~HentaiCafe~~ |  | ~~VerComicsPorno~~ |  |  |  |  |  |  |  |  |  |  |  |  |
-| HentaiRead.moe | ~~Хентай-Тян!~~ | ~~HentaiCafeV2 v2~~ |  | DoujinHentai [untested] |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | ~~AllHentai~~ |  |  | HeavenManga (?) |  |  |  |  |  |  |  |  |  |  |  |  |
+| HentaiRead [CF] | Nude-Moon (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| HentaiRead.moe | ~~Хентай-Тян!~~ |  |  | DoujinHentai [untested] |  |  |  |  |  |  |  |  |  |  |  |  |
 | nhentai | ~~Яой-Тян!~~ | MyHentaiGallery [CF] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| ~~NineHentai~~ |  | ~~PervEden English~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 Status is based on the 2026-12-15 desktop parser report, with targeted follow-up checks noted below. A successful sample does not certify every mode or PS Vita compatibility.
 
 - Unmarked: a catalogue, chapter and sample image format were verified. A range response may confirm the format without confirming the full download. Desu's search was also verified separately on saved site responses (20 results for `one`).
 - `(?)`: part of the reading flow worked, but at least one stage failed or remains unverified. **Strikethrough**: not working in the report; unavailable or parked domains are not repair targets.
-- `[untested]`: the harness did not reproduce the NOBORU runtime. ReadComicOnlineTo, DoujinHentai and RawDevArt pass Lua 5.3 syntax checks; their sites were not validated by that check.
+- `[untested]`: the harness did not reproduce the NOBORU runtime. DoujinHentai passes Lua 5.3 syntax checks; its site was not validated by that check.
 - `[429]`: rate limited in the report. `[CF]`: Cloudflare challenge.
 
-Connection timeouts are treated as unavailable for maintenance. HTTP 200 alone does not count: the configured Manga1000 and MangaEden addresses returned unrelated content, and the LoveHug address returned a differently branded catalogue. These legacy parsers were left untouched.
+Connection timeouts are treated as unavailable for maintenance. HTTP 200 alone does not count: the configured Manga1000 address returned unrelated content, and the LoveHug address returned a differently branded catalogue. Manga1000 removed: manga1000.com now serves an unrelated account-selling shop with no traces of the original manga site. MangaEden and PervEden removed: www.mangaeden.com redirects to a casino page, www.perveden.com redirects to a domain parking service (parklogic).
 
 Follow-up checks:
 
@@ -42,7 +39,7 @@ Follow-up checks:
 - HeavenManga's search, chapter list and page URLs were verified; a range request confirmed JPEG bytes. Popular and genre listings were not restored. MangaOneLove's catalogue, filters, chapter list and full sample JPEG were verified after the BOM and reader fixes.
 - SenManga's popular catalogue, chapters and page URLs were verified; a range request confirmed WebP. Search, genre filtering and latest updates were not restored. MangaTR's catalogue pagination was repaired, but the parser remains disabled because its reader is not verified.
 - MangaDex's current API returned JSON (catalogue and tags verified; the legacy parser remains unavailable). Nude-Moon's catalogue parsed with the application's `AnsiToUtf8`; its reading flow wasn't rechecked.
-- NineHentai no longer crashes on an unfiltered search, but its API still returned HTML instead of catalogue data. TruyenQQ no longer crashes on an empty response; the live catalogue is still unavailable. The observed AllHentai and SelfManga redirects did not lead to usable catalogue responses.
+- NineHentai removed: domain 9hentai.to is parked ("coming soon"), .ru/.com are for sale, .net server does not respond. ReadComicOnlineTo removed: readcomiconline.li resolves to an Akamai edge that never completes the TLS handshake (TCP connects, handshake times out on all attempts), and Wayback shows the site degraded from June 2026 (404/503) to an unrelated redirect by October 2026. Komikid removed: komikid.com redirects to an unrelated Magic.ly link-in-bio page with no traces of the original manga site. Manga1000 removed: manga1000.com now serves an unrelated account-selling shop (no traces of the original manga site). TruyenQQ no longer crashes on an empty response; the live catalogue is still unavailable. The observed AllHentai and SelfManga redirects did not lead to usable catalogue responses. MangaEden and PervEden removed: www.mangaeden.com redirects to an unrelated casino page (no traces of the original manga site), www.perveden.com redirects to router.parklogic.com (domain parking).
 
 ## Requirements
   For better experience better to update SSL certificates see [iTLS-enso by SKGleba](https://github.com/SKGleba/iTLS-Enso)
@@ -50,7 +47,7 @@ Follow-up checks:
   *be careful before installing*
 
 ## Cloudflare challenges
-The report encountered challenges on HentaiRead (not HentaiRead.moe), MyHentaiGallery, Phoenix Scans, ReadComicsOnline (not ReadComicOnlineTo), and CartoonClub-TH. These requests returned a challenge page instead of catalogue data; changing HTML selectors cannot fix that. No workaround is bundled.
+The report encountered challenges on HentaiRead (not HentaiRead.moe), MyHentaiGallery, Phoenix Scans, ReadComicsOnline, and CartoonClub-TH. These requests returned a challenge page instead of catalogue data; changing HTML selectors cannot fix that. No workaround is bundled.
 
 ## Manual Installation
   Throw `*.lua` file to `ux0:data/noboru/parsers/` and launch app
@@ -58,7 +55,7 @@ The report encountered challenges on HentaiRead (not HentaiRead.moe), MyHentaiGa
 ## Creating parsers
   Edit `parsers/*.lua` directly. Keep useful comments and formatting; this is the only parser directory. Publish the changes to `master`, then update catalogues in NOBORU. Parser-only edits do not require a new VPK.
 
-  For understanding how to create parser you can check `parsers/[JP]RawDevArt.lua`, there all functions described and you can see how it all works.
+  For understanding how to create parser you can check `parsers/[JP]SenManga.lua`, there all functions described and you can see how it all works.
 
 ## Tables
   ```Lua
@@ -122,7 +119,7 @@ The report encountered challenges on HentaiRead (not HentaiRead.moe), MyHentaiGa
   ---Adds manga(see Manga Table) started with selected `letter` to `dest_table`
   ---If page was last sets dest_table.NoPages to `true`
   ---ParserVar.Letters should be initialized
-  ---example: LelScanVF.Letters = {"#", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
+  ---example: MangaDoor.Letters = {"#", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
   function Parser:getLetterManga(page, dest_table, letter)
 
   ---@param page integer
@@ -140,7 +137,7 @@ The report encountered challenges on HentaiRead (not HentaiRead.moe), MyHentaiGa
   ---@param filter? table
   ---Adds searched manga(see Manga Table) with `search` string to `dest_table`
   ---If page was last sets dest_table.NoPages to `true`
-  ---For `filter` example search for `/parsers/[RAW]RawDevArt.lua` file
+  ---For `filter` example search for `checkcross` in `parsers/[DF]MangaDex2.lua` file
   function Parser:searchManga(search, page, dest_table, filter)
   
   ---@param manga table

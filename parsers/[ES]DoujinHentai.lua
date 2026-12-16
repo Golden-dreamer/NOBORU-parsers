@@ -71,10 +71,10 @@ function DoujinHentai:getChapters(manga, dt)
 	local content = downloadContent(self.Link .. "/manga-hentai/" .. manga.Link)
 	local t = {}
 	for Link, Name in content:gmatch('ion%-ios%-play">.-href="(.-)">(.-)</a>') do
-		Link = Link:gsub("%%", "%%%%"):gsub(" ", "%%%%20")
+		local chapterLink = Link:gsub("%%", "%%%%"):gsub(" ", "%%%%20")
 		t[#t + 1] = {
 			Name = stringify(Name),
-			Link = Link:match("/([^/]-)$"),
+			Link = chapterLink:match("/([^/]-)$"),
 			Pages = {},
 			Manga = manga
 		}
