@@ -2,6 +2,12 @@ HentaiRead = Parser:new("HentaiRead", "https://hentairead.com", "DIF", "HENREADD
 
 HentaiRead.NSFW = true
 
+-- Reason: Cloudflare JS challenge on both the site and the henread.xyz CDN;
+-- the Vita engine cannot pass it. Theoretical fix: route requests through a
+-- self-written proxy server that solves the Cloudflare challenge on its side
+-- and forwards clean responses to the parser.
+HentaiRead.Disabled = true
+
 local function stringify(string)
 	return string:gsub(
 		"&#([^;]-);",

@@ -1,5 +1,10 @@
 SenManga = Parser:new("SenManga", "https://raw.senmanga.com", "JAP", "SENGMANGAJAP", 4)
 
+-- Disabled: site became a JS SPA (raw.senmanga.com serves a 648-byte shell, no catalogue HTML);
+-- parser needs JS support. Site is semi-working: /api/search ignores the query (same result for
+-- any term), genre filter is ignored by the server, several order codes return HTTP 500.
+SenManga.Disabled = true
+
 local U = NoboruSupport
 
 SenManga.Filters = {

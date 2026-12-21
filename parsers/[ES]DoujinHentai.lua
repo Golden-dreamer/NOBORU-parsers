@@ -1,5 +1,10 @@
 DoujinHentai = Parser:new("DoujinHentai", "https://www.doujinhentai.net", "ESP", "DOUJINHENTAIESP", 3)
 
+-- Disabled: doujinhentai.net is a parked domain (Sedo "domain for sale" page, NS ns2.tldparked.com);
+-- HTTPS handshake fails and HTTP returns a parking page instead of manga data. The site is gone,
+-- not a Cloudflare challenge, and markup cannot be checked or fixed against it.
+DoujinHentai.Disabled = true
+
 DoujinHentai.NSFW = true
 
 local function stringify(string)

@@ -1,139 +1,18 @@
-MangaTown = Parser:new("MangaTown", "https://www.mangatown.com", "ENG", "MANGATOWNEN", 5)
+MangaTown = Parser:new("MangaTown", "https://www.mangatown.com", "ENG", "MANGATOWNEN", 6)
+local U = NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
 
-MangaTown.Filters = {
-	{
-		Name = "Demographic",
-		Type = "radio",
-		Tags = {
-			"Show All",
-			"Shounen",
-			"Seinen",
-			"Shoujo",
-			"Yaoi",
-			"Shoujo Ai",
-			"Josei",
-			"Shounen Ai",
-			"Yuri"
-		}
-	},
-	{
-		Name = "Genres",
-		Type = "checkcross",
-		Tags = {
-			"4 Koma",
-			"Action",
-			"Adventure",
-			"Comedy",
-			"Cooking",
-			"Doujinshi",
-			"Drama",
-			"Ecchi",
-			"Fantasy",
-			"Gender Bender",
-			"Harem",
-			"Historical",
-			"Horror",
-			"Josei",
-			"Lolicon",
-			"Martial Arts",
-			"Mature",
-			"Mecha",
-			"Music",
-			"Mystery",
-			"One Shot",
-			"Psychological",
-			"Reverse Harem",
-			"Romance",
-			"School Life",
-			"Sci Fi",
-			"Sci-fi",
-			"Seinen",
-			"Shotacon",
-			"Shoujo",
-			"Shoujo Ai",
-			"Shounen",
-			"Shounen Ai",
-			"Slice Of Life",
-			"Smut",
-			"Sports",
-			"Supernatural",
-			"Suspense",
-			"Tragedy",
-			"Vampire",
-			"Webtoons",
-			"Youkai",
-			"4 Koma",
-			"Action",
-			"Adventure",
-			"Comedy",
-			"Cooking",
-			"Doujinshi",
-			"Drama",
-			"Ecchi",
-			"Fantasy",
-			"Gender Bender",
-			"Harem",
-			"Historical",
-			"Horror",
-			"Josei",
-			"Lolicon",
-			"Martial Arts",
-			"Mature",
-			"Mecha",
-			"Music",
-			"Mystery",
-			"One Shot",
-			"Psychological",
-			"Reverse Harem",
-			"Romance",
-			"School Life",
-			"Sci Fi",
-			"Sci-fi",
-			"Seinen",
-			"Shotacon",
-			"Shoujo",
-			"Shoujo Ai",
-			"Shounen",
-			"Shounen Ai",
-			"Slice Of Life",
-			"Smut",
-			"Sports",
-			"Supernatural",
-			"Suspense",
-			"Tragedy",
-			"Vampire",
-			"Webtoons",
-			"Youkai"
-		}
-	},
-	{
-		Name = "Completed Series",
-		Type = "radio",
-		Tags = {
-			"Show All",
-			"Yes",
-			"No"
-		}
-	}
-}
+local function radioFilter(name, options)
+	local tags, values = {}, {}
+	for _, option in ipairs(options) do
+		tags[#tags + 1] = option[1]
+		values[option[1]] = option[2]
+	end
+	return { Name = name, Type = "radio", Tags = tags, Values = values }
+end
 
-MangaTown.DemogKeys = {
-	["Shounen"] = "SHOUNEN",
-	["Seinen"] = "SEİNEN",
-	["Shoujo"] = "SHOUJO",
-	["Yaoi"] = "YAOİ",
-	["Shoujo Ai"] = "SHOUJO Aİ",
-	["Josei"] = "JOSEİ",
-	["Shounen Ai"] = "SHOUNEN Aİ",
-	["Yuri"] = "YURİ",
-	["Show All"] = ""
-}
+local staticCompleted = { { "Show All", "" }, { "Yes", "1" }, { "No", "0" } }
 
-MangaTown.Completed = {
-	["Yes"] = "1",
-	["No"] = "0",
-	["Show All"] = ""
-}
+MangaTown.Filters = {}
 
 local function stringify(string)
 	return string:gsub(
@@ -167,6 +46,46 @@ local function downloadContent(link)
 	return f.text or ""
 end
 
+-- Fetch the real genre/demographic lists from the advanced search page.
+-- Genres: <select name="genres[NAME]">; demographic: <input name="demographic" value="...">.
+-- Build a new Filters table and assign it only after successful parsing (atomic replace).
+function MangaTown:prepareFilters()
+	local html = U.request(self.Link .. "/advsearch.htm")
+	local genres = { Name = "Genres", Type = "checkcross", Tags = {}, Values = {} }
+	local seen = {}
+	for name in html:gmatch('name="genres%[([^%"]+)%]"') do
+		if not seen[name] then
+			seen[name] = true
+			genres.Tags[#genres.Tags + 1] = name
+			genres.Values[name] = name
+		end
+	end
+	assert(#genres.Tags > 0, "MangaTown: genres not found")
+	local demographic = { Name = "Demographic", Type = "radio", Tags = {}, Values = {} }
+	local dseen = {}
+	for value, label in html:gmatch('<input name="demographic"[^>]-value="([^"]*)"[^>]->%s*([^<]-)%s*</label>') do
+		label = U.text(label)
+		if label ~= "" and not dseen[label] then
+			dseen[label] = true
+			demographic.Tags[#demographic.Tags + 1] = label
+			demographic.Values[label] = value
+		end
+	end
+	assert(#demographic.Tags > 0, "MangaTown: demographic not found")
+	self.Filters = {
+		{ Name = "Demographic", Type = "radio", Tags = demographic.Tags, Values = demographic.Values },
+		{ Name = "Genres", Type = "checkcross", Tags = genres.Tags, Values = genres.Values },
+		radioFilter("Completed Series", staticCompleted)
+	}
+end
+
+local function filterValue(self, name, label)
+	for _, f in ipairs(self.Filters or {}) do
+		if f.Name == name then return (f.Values or {})[label] end
+	end
+	return nil
+end
+
 function MangaTown:getManga(link, dt)
 	local content = downloadContent(link)
 	dt.NoPages = true
@@ -186,11 +105,9 @@ function MangaTown:getLatestManga(page, dt)
 end
 
 function MangaTown:searchManga(search, page, dt, tags)
-	local query = "page=" .. page .. "&name=" .. search
+	local query = "page=" .. page .. "&name=" .. search:gsub(" ", "+")
 	if tags then
 		local Genres = tags["Genres"]
-		local Demographic = tags["Demographic"]
-		local isCompleted = tags["Completed Series"]
 		if Genres then
 			for _, v in ipairs(Genres.include) do
 				query = query .. "&" .. "genres%5B" .. v:gsub(" ", "+") .. "%5D=1"
@@ -199,20 +116,24 @@ function MangaTown:searchManga(search, page, dt, tags)
 				query = query .. "&" .. "genres%5B" .. v:gsub(" ", "+") .. "%5D=2"
 			end
 		end
-		if Demographic and self.DemogKeys[Demographic] ~= "" then
+		local Demographic = tags["Demographic"]
+		local demo = Demographic and filterValue(self, "Demographic", Demographic)
+		if demo and demo ~= "" then
 			query =
 				query ..
 				"&" ..
-					"demographic=" ..
-						self.DemogKeys[Demographic]:gsub(
-							"[^a-zA-Z]",
-							function(a)
-								return string.format("%%%x", string.byte(a))
-							end
-						)
+				"demographic=" ..
+				demo:gsub(
+					"[^a-zA-Z]",
+					function(a)
+						return string.format("%%%x", string.byte(a))
+					end
+				)
 		end
-		if isCompleted and self.Completed[isCompleted] ~= "" then
-			query = query .. "&" .. "is_completed=" .. self.Completed[isCompleted]
+		local isCompleted = tags["Completed Series"]
+		local done = isCompleted and filterValue(self, "Completed Series", isCompleted)
+		if done and done ~= "" then
+			query = query .. "&" .. "is_completed=" .. done
 		end
 	end
 	self:getManga(self.Link .. "/search?" .. query, dt)

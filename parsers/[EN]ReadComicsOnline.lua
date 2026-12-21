@@ -1,6 +1,9 @@
 --https://readcomicsonline.ru/filterList?sortBy=Views&page=1
 ReadComicsOnline = Parser:new("ReadComicsOnline", "https://readcomicsonline.ru", "ENG", "READCONLINEENG", 2)
 
+-- Disabled: readcomicsonline.ru returns a Cloudflare challenge (HTTP 403, cf-mitigated: challenge, "Just a moment...") instead of catalogue data, so the parser cannot fetch manga. Changing HTML selectors cannot fix this.
+ReadComicsOnline.Disabled = true
+
 local function stringify(string)
 	return string:gsub(
 		"&#([^;]-);",

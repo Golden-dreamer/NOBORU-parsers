@@ -1,6 +1,7 @@
 if u8c then
     local U=NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
     NewMangaDex = Parser:new("MangaDex", "https://mangadex.org", "DIF", "MANGADEXDIF", 6)
+    NewMangaDex.Disabled = true
 
     NewMangaDex.Filters = {
         {
@@ -363,13 +364,18 @@ if u8c then
         )
     end
 
+    -- MangaDex edge returns 302 to a bot challenge for browser User-Agents; the
+    -- engine hardcodes a Chrome UA, so every request must carry an explicit
+    -- non-browser UA header that wins over it. Verified live: non-browser UA ->
+    -- 200 JSON; browser UA -> 302 challenge.
+    local apiHeaders = {Header1 = "Accept-Encoding: identity", Header2 = "Accept: application/json", Header3 = "User-Agent: curl/8.7.1"}
     local function downloadContent(link)
         link=link:gsub("%[","%%5B"):gsub("%]","%%5D")
-        return U.request({Link=link,Header1="Accept-Encoding: identity",Header2="Accept: application/json"})
+        return U.request({Link=link,Header1=apiHeaders.Header1,Header2=apiHeaders.Header2,Header3=apiHeaders.Header3})
     end
 
     function NewMangaDex:prepareFilters()
-        local response=U.requestJSON(apiUrl.."/manga/tag")
+        local response=U.requestJSON({Link=apiUrl.."/manga/tag",Header1=apiHeaders.Header1,Header2=apiHeaders.Header2,Header3=apiHeaders.Header3})
         assert(response.result=="ok" and type(response.data)=="table","MangaDex: tag API error")
         local groups={Format={},Genre={},Theme={}}
         local keys={}
@@ -490,7 +496,9 @@ if u8c then
                 local cover=""
                 for _,r in ipairs(m.relationships or {}) do
                     if r.type=="cover_art" and r.attributes and r.attributes.fileName then
-                        cover=cdnUrl.."/covers/"..m.id.."/"..r.attributes.fileName..".256.jpg"
+                        -- uploads.mangadex.org also challenges browser UAs; carry the
+                        -- same non-browser UA header as the API requests.
+                        cover={Link=cdnUrl.."/covers/"..m.id.."/"..r.attributes.fileName..".256.jpg",Header1=apiHeaders.Header1,Header3=apiHeaders.Header3}
                         break
                     end
                 end

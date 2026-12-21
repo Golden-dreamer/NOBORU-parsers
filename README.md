@@ -4,7 +4,7 @@ This repo is created to store parsers for NOBORU app on PS vita
 | Different | Russian | English | Japan | Spanish | Portuguese | French | Turkish | Italian | Vietnamese | Polish | German | Brazil | Indonesian | Korean | Thai | Arab |
 | :---------------------------: | :------------------: | :-------------------: | :-----------: | :-------------------: | :--------------: | :-------------------: | :-------------: | :-----------------: | :-------------: | :---------------: | :-----------------------: | :------------------: | :---------: | :------: | :----------------: | :------: |
 |  | Desu |  | InManga (?) |  |  |  |  |  | Phoenix Scans [CF] | ~~NineManga Deutschland~~ | ~~NineManga Brazil~~ |  |  | CartoonClub-TH [CF] |  |  |  |
-|  | MangaHub (Русский) |  | SenManga (?) |  |  |  | ~~MangaDenizi~~ | ~~NineManga Italy~~ | TruyenQQ [429] |  |  |  |  |  | NiceOppai |  |
+|  | MangaHub (Русский) |  | ~~SenManga~~ |  |  |  | ~~MangaDenizi~~ | ~~NineManga Italy~~ | TruyenQQ [429] |  |  |  |  |  | NiceOppai |  |
 |  | MangaOneLove |  |  |  |  |  | ~~MangaTR~~ |  |  |  |  |  |  |  | ~~Oremanga~~ |  |
 |  | ~~MintManga~~ |  |  | ~~MangaDoor~~ |  |  |  |  |  |  |  |  |  |  |  |
 | ~~LoveHug~~ | ~~NineManga Россия~~ | ~~MangaNelo~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -19,8 +19,8 @@ This repo is created to store parsers for NOBORU app on PS vita
 |  |  | ~~ReadComicOnlineTo~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** |
 |  | ~~AllHentai~~ |  |  | HeavenManga (?) |  |  |  |  |  |  |  |  |  |  |  |  |
-| HentaiRead [CF] | Nude-Moon (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| HentaiRead.moe | ~~Хентай-Тян!~~ |  |  | DoujinHentai [untested] |  |  |  |  |  |  |  |  |  |  |  |  |
+| ~~HentaiRead~~ [CF] | Nude-Moon (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| HentaiRead.moe | ~~Хентай-Тян!~~ |  |  | ~~DoujinHentai~~ [parked] |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | nhentai | ~~Яой-Тян!~~ | MyHentaiGallery [CF] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -28,7 +28,7 @@ Status is based on the 2026-12-15 desktop parser report, with targeted follow-up
 
 - Unmarked: a catalogue, chapter and sample image format were verified. A range response may confirm the format without confirming the full download. Desu's search was also verified separately on saved site responses (20 results for `one`).
 - `(?)`: part of the reading flow worked, but at least one stage failed or remains unverified. **Strikethrough**: not working in the report; unavailable or parked domains are not repair targets.
-- `[untested]`: the harness did not reproduce the NOBORU runtime. DoujinHentai passes Lua 5.3 syntax checks; its site was not validated by that check.
+- `[untested]`: the harness did not reproduce the NOBORU runtime. DoujinHentai passes Lua 5.3 syntax checks; its domain is now parked (Sedo "domain for sale", NS ns2.tldparked.com), so the site was not validated and the parser is disabled.
 - `[429]`: rate limited in the report. `[CF]`: Cloudflare challenge.
 
 Connection timeouts are treated as unavailable for maintenance. HTTP 200 alone does not count: the configured Manga1000 address returned unrelated content, and the LoveHug address returned a differently branded catalogue. Manga1000 removed: manga1000.com now serves an unrelated account-selling shop with no traces of the original manga site. MangaEden and PervEden removed: www.mangaeden.com redirects to a casino page, www.perveden.com redirects to a domain parking service (parklogic).

@@ -1,5 +1,10 @@
 MyHentaiGallery = Parser:new("MyHentaiGallery", "https://myhentaigallery.com", "ENG", "MYHENTAIGALLERYEN", 1)
 
+-- Disabled: myhentaigallery.com returns a Cloudflare challenge ("Just a moment...")
+-- for all catalogue paths instead of content, so the parser cannot fetch manga.
+-- Re-check the site before re-enabling; selector fixes do not bypass Cloudflare.
+MyHentaiGallery.Disabled = true
+
 MyHentaiGallery.NSFW = true
 MyHentaiGallery.Tags = {
 	"3D Comic",
