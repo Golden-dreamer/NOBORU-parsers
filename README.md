@@ -7,7 +7,7 @@ This repo is created to store parsers for NOBORU app on PS vita
 |  | MangaHub (Русский) |  | ~~SenManga~~ |  |  |  | ~~MangaDenizi~~ | ~~NineManga Italy~~ | TruyenQQ [429] |  |  |  |  |  | NiceOppai |  |
 |  | MangaOneLove |  |  |  |  |  | ~~MangaTR~~ |  |  |  |  |  |  |  | ~~Oremanga~~ |  |
 |  | ~~MintManga~~ |  |  | ~~MangaDoor~~ |  |  |  |  |  |  |  |  |  |  |  |
-| ~~LoveHug~~ | ~~NineManga Россия~~ | ~~MangaNelo~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| LoveHug (?) | ~~NineManga Россия~~ | ~~MangaNelo~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | MangaDex (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  | ~~SelfManga~~ | ~~MangaPanda~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  | Манга-Тян! (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -19,7 +19,7 @@ This repo is created to store parsers for NOBORU app on PS vita
 |  |  | ~~ReadComicOnlineTo~~ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** | **NSFW** |
 |  | ~~AllHentai~~ |  |  | HeavenManga (?) |  |  |  |  |  |  |  |  |  |  |  |  |
-| ~~HentaiRead~~ [CF] | Nude-Moon (?) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|| ~~HentaiRead~~ [CF] | Nude-Moon (поиск по тексту требует авторизации на сайте) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | HentaiRead.moe | ~~Хентай-Тян!~~ |  |  | ~~DoujinHentai~~ [parked] |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | nhentai | ~~Яой-Тян!~~ | MyHentaiGallery [CF] |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -38,7 +38,7 @@ Follow-up checks:
 - MangaTown and InManga now produce valid image URLs. Their CDN responses began with JPEG bytes but timed out before the images finished downloading. NiceOppai's catalogue, chapter pagination and page URLs were verified; a range request confirmed JPEG bytes, not a full download.
 - HeavenManga's search, chapter list and page URLs were verified; a range request confirmed JPEG bytes. Popular and genre listings were not restored. MangaOneLove's catalogue, filters, chapter list and full sample JPEG were verified after the BOM and reader fixes.
 - SenManga's popular catalogue, chapters and page URLs were verified; a range request confirmed WebP. Search, genre filtering and latest updates were not restored. MangaTR's catalogue pagination was repaired, but the parser remains disabled because its reader is not verified.
-- MangaDex's current API returned JSON (catalogue and tags verified; the legacy parser remains unavailable). Nude-Moon's catalogue parsed with the application's `AnsiToUtf8`; its reading flow wasn't rechecked.
+- MangaDex's current API returned JSON (catalogue and tags verified; the legacy parser remains unavailable). Nude-Moon's catalogue, tags, chapter list, page URLs and a sample JPEG were verified on live responses (2026-12-23); the reading flow works. Note: the site requires login for text search (`/search?stext=` returns a login error page without a session); tag-based search (`/tags/`) works without login.
 - NineHentai removed: domain 9hentai.to is parked ("coming soon"), .ru/.com are for sale, .net server does not respond. ReadComicOnlineTo removed: readcomiconline.li resolves to an Akamai edge that never completes the TLS handshake (TCP connects, handshake times out on all attempts), and Wayback shows the site degraded from June 2026 (404/503) to an unrelated redirect by October 2026. Komikid removed: komikid.com redirects to an unrelated Magic.ly link-in-bio page with no traces of the original manga site. Manga1000 removed: manga1000.com now serves an unrelated account-selling shop (no traces of the original manga site). TruyenQQ no longer crashes on an empty response; the live catalogue is still unavailable. The observed AllHentai and SelfManga redirects did not lead to usable catalogue responses. MangaEden and PervEden removed: www.mangaeden.com redirects to an unrelated casino page (no traces of the original manga site), www.perveden.com redirects to router.parklogic.com (domain parking).
 
 ## Requirements

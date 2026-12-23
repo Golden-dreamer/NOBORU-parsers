@@ -2,25 +2,6 @@ MangaHubRU = Parser:new("MangaHub (Русский)", "https://mangahub.ru", "RUS
 
 local U=NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
 
-local function stringify(string)
-	if u8c then
-		return string:gsub(
-			"&#([^;]-);",
-			function(a)
-				local number = tonumber("0" .. a) or tonumber(a)
-				return number and u8c(number) or "&#" .. a .. ";"
-			end
-		):gsub(
-			"&([^;]-);",
-			function(a)
-				return HTML_entities and HTML_entities[a] and u8c(HTML_entities[a]) or "&" .. a .. ";"
-			end
-		)
-	else
-		return string
-	end
-end
-
 local function downloadContent(link)
 	local file = {}
 	Threads.insertTask(

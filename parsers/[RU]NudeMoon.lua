@@ -1,183 +1,5 @@
-NudeMoon = Parser:new("Nude-Moon", "https://g.nude-moon.fun", "RUS", "NUDEMOONRU", 7)
+NudeMoon = Parser:new("Nude-Moon", "https://g.nude-moon.fun", "RUS", "NUDEMOONRU", 8)
 local U=NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
-
-NudeMoon.Filters = {
-	{
-		Name = "Жанр",
-		Type = "check",
-		Tags = {
-			"Анал",
-			"Без цензуры",
-			"Беременные",
-			"Близняшки",
-			"Большие груди",
-			"В бассейне",
-			"В больнице",
-			"В ванной",
-			"В общественном месте",
-			"В первый раз",
-			"В транспорте",
-			"В туалете",
-			"Гарем",
-			"Гипноз",
-			"Горничные",
-			"Горячий источник",
-			"Групповой секс",
-			"Драма",
-			"Запредельное",
-			"Золотой дождь",
-			"Зрелые женщины",
-			"Идолы",
-			"Извращение",
-			"Измена",
-			"Имеют парня",
-			"Клизма",
-			"Колготки",
-			"Комиксы",
-			"Комиксы 3D",
-			"Косплей",
-			"Мастурбация",
-			"Мерзкий мужик",
-			"Много спермы",
-			"Молоко",
-			"Монстры",
-			"На камеру",
-			"На природе",
-			"Обычный секс",
-			"Огромный член",
-			"Пляж",
-			"Подглядывание",
-			"Принуждение",
-			"Продажность",
-			"Пьяные",
-			"Рабыни",
-			"Романтика",
-			"С ушками",
-			"Секс игрушки",
-			"Спящие",
-			"Страпон",
-			"Студенты",
-			"Суккуб",
-			"Тентакли",
-			"Толстушки",
-			"Трапы",
-			"Ужасы",
-			"Униформа",
-			"Учитель и ученик",
-			"Фемдом",
-			"Фетиш",
-			"Фурри",
-			"Футанари",
-			"Футфетиш",
-			"Фэнтези",
-			"Цветная",
-			"Чикан",
-			"Чулки",
-			"Шимейл",
-			"Эксгибиционизм",
-			"Юмор",
-			"Юри",
-			"Яой",
-			"Ahegao",
-			"BDSM",
-			"Ganguro",
-			"Gender bender",
-			"Megane",
-			"Mind break",
-			"Monstergirl",
-			"Netorare",
-			"Nipple penetration",
-			"Titsfuck",
-			"X-ray"
-		}
-	}
-}
-
-NudeMoon.Keys = {
-	["Анал"] = "анал",
-	["Без цензуры"] = "без цензуры",
-	["Беременные"] = "беременные",
-	["Близняшки"] = "близняшки",
-	["Большие груди"] = "большие груди",
-	["В бассейне"] = "в бассейне",
-	["В больнице"] = "в больнице",
-	["В ванной"] = "в ванной",
-	["В общественном месте"] = "в общественном месте",
-	["В первый раз"] = "в первый раз",
-	["В транспорте"] = "в транспорте",
-	["В туалете"] = "в туалете",
-	["Гарем"] = "гарем",
-	["Гипноз"] = "гипноз",
-	["Горничные"] = "горничные",
-	["Горячий источник"] = "горячий источник",
-	["Групповой секс"] = "групповой секс",
-	["Драма"] = "драма",
-	["Запредельное"] = "запредельное",
-	["Золотой дождь"] = "золотой дождь",
-	["Зрелые женщины"] = "зрелые женщины",
-	["Идолы"] = "идолы",
-	["Извращение"] = "извращение",
-	["Измена"] = "измена",
-	["Имеют парня"] = "имеют парня",
-	["Клизма"] = "клизма",
-	["Колготки"] = "колготки",
-	["Комиксы"] = "комиксы",
-	["Комиксы 3D"] = "комиксы 3D",
-	["Косплей"] = "косплей",
-	["Мастурбация"] = "мастурбация",
-	["Мерзкий мужик"] = "мерзкий мужик",
-	["Много спермы"] = "много спермы",
-	["Молоко"] = "молоко",
-	["Монстры"] = "монстры",
-	["На камеру"] = "на камеру",
-	["На природе"] = "на природе",
-	["Обычный секс"] = "обычный секс",
-	["Огромный член"] = "огромный член",
-	["Пляж"] = "пляж",
-	["Подглядывание"] = "подглядывание",
-	["Принуждение"] = "принуждение",
-	["Продажность"] = "продажность",
-	["Пьяные"] = "пьяные",
-	["Рабыни"] = "рабыни",
-	["Романтика"] = "романтика",
-	["С ушками"] = "с ушками",
-	["Секс игрушки"] = "секс игрушки",
-	["Спящие"] = "спящие",
-	["Страпон"] = "страпон",
-	["Студенты"] = "студенты",
-	["Суккуб"] = "суккуб",
-	["Тентакли"] = "тентакли",
-	["Толстушки"] = "толстушки",
-	["Трапы"] = "трапы",
-	["Ужасы"] = "ужасы",
-	["Униформа"] = "униформа",
-	["Учитель и ученик"] = "учитель и ученик",
-	["Фемдом"] = "фемдом",
-	["Фетиш"] = "фетиш",
-	["Фурри"] = "фурри",
-	["Футанари"] = "футанари",
-	["Футфетиш"] = "футфетиш",
-	["Фэнтези"] = "фэнтези",
-	["Цветная"] = "цветная",
-	["Чикан"] = "чикан",
-	["Чулки"] = "чулки",
-	["Шимейл"] = "шимейл",
-	["Эксгибиционизм"] = "эксгибиционизм",
-	["Юмор"] = "юмор",
-	["Юри"] = "юри",
-	["Яой"] = "яой",
-	["Ahegao"] = "ahegao",
-	["BDSM"] = "BDSM",
-	["Ganguro"] = "ganguro",
-	["Gender bender"] = "gender bender",
-	["Megane"] = "megane",
-	["Mind break"] = "mind break",
-	["Monstergirl"] = "monstergirl",
-	["Netorare"] = "netorare",
-	["Nipple penetration"] = "nipple penetration",
-	["Titsfuck"] = "titsfuck",
-	["X-ray"] = "x-ray"
-}
 
 NudeMoon.NSFW = true
 
@@ -200,13 +22,22 @@ local function downloadContent(link)
 	return U.request({Link=link,Header1="Referer: https://www.google.com/",Header2="Accept-Encoding: identity"})
 end
 
-local function find(table, str)
-	for k, v in pairs(table) do
-		if v == str then
-			return true
+-- Динамические теги: словарь тянется с /tags/ (чекбоксы value=слаг, текст=имя).
+function NudeMoon:prepareFilters()
+	local content = downloadContent(self.Link .. "/tags/")
+	local genres = { Name = "Жанр", Type = "check", Tags = {}, Values = {} }
+	local seen = {}
+	for value, disp in content:gmatch("<input type='checkbox' name='tags%d+' value='([^']*)'><div class=\"checkbox__text\">(.-)</div>") do
+		value = value:gsub("%s+$", "")
+		disp = disp:gsub("<span class=['\"]small2['\"]>.-</span>", ""):gsub("^%s+", ""):gsub("%s+$", "")
+		if disp ~= "" and not seen[disp] then
+			seen[disp] = true
+			genres.Tags[#genres.Tags + 1] = disp
+			genres.Values[disp] = value
 		end
 	end
-	return false
+	assert(#genres.Tags > 0, "NudeMoon: genres not found")
+	self.Filters = { genres }
 end
 
 function NudeMoon:getManga(link, dt, filter)
@@ -224,7 +55,14 @@ function NudeMoon:getManga(link, dt, filter)
 				tags[#tags + 1] = AnsiToUtf8(tag)
 			end
 			for k, v in pairs(filter[1]) do
-				if not find(tags, self.Keys[v]) then
+				local found = false
+				for _, tag in ipairs(tags) do
+					if tag:lower() == v:lower() then
+						found = true
+						break
+					end
+				end
+				if not found then
 					add = false
 					break
 				end
@@ -249,16 +87,20 @@ function NudeMoon:getPopularManga(page, dt)
 end
 
 function NudeMoon:searchManga(data, page, dt, tags)
+	-- Текстовый поиск (/search?stext=) на сайте требует авторизации:
+	-- без логина сайт отдаёт страницу login_err.png вместо результатов.
+	-- Теговый поиск (/tags/) работает без авторизации.
 	local stext = {}
 	if data == "" and tags and #tags > 0 and #tags[1] > 0 then
 		local search = ""
+		local values = self.Filters[1].Values
 		for k, v in pairs(tags[1]) do
 			search =
 				search ..
-				self.Keys[v]:gsub(" ", "_"):gsub(
+				values[v]:gsub(" ", "_"):gsub(
 					".",
 					function(a)
-						return "%%" .. string.format("%x", string.byte(a))
+						return "%" .. string.format("%x", string.byte(a))
 					end
 				) ..
 					"_"

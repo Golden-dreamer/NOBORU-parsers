@@ -1,3 +1,6 @@
+-- MangaChan (Манга-Тян), YaoiChan (Яой-Тян), HentaiChan (Хентай-Тян)
+-- Сайт часто отдаёт 502 Bad Gateway (проверено 2026-12-23): mostfavorites, yaoi-chan.me, h-chan.me, exhentai-dono.me.
+-- Каталог /manga/new и поиск работают; обложки imgcover.manga-chan.me отдают JPG.
 MangaChan = Parser:new("Манга-Тян!", "https://im.manga-chan.me", "RUS", "MANGACHANRU", 3)
 
 local function stringify(string)

@@ -1,6 +1,6 @@
 CartoonClubTH = Parser:new("CartoonClub-TH", "https://www.toonclub-th.co", "THA", "CARTOONCLUBTH", 1)
 
----Reason: Host is unavailable
+---Reason: Cloudflare challenge (?)
 CartoonClubTH.Disabled = true
 
 local function stringify(string)

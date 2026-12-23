@@ -14,121 +14,19 @@ Desu.Filters = {
 	{
 		Name = "Тип манги",
 		Type = "check",
-		Tags = {
-			"Манга",
-			"Манхва",
-			"Маньхуа",
-			"Ваншот",
-			"Комикс"
-		}
+		Tags = {}
 	},
 	{
 		Name = "Жанры",
 		Type = "check",
-		Tags = {
-			"Безумие",
-			"Боевые искусства",
-			"Вампиры",
-			"Военное",
-			"Гарем",
-			"Демоны",
-			"Детектив",
-			"Детское",
-			"Дзёсей",
-			"Додзинси",
-			"Драма",
-			"Игры",
-			"Исторический",
-			"Комедия",
-			"Космос",
-			"Магия",
-			"Машины",
-			"Меха",
-			"Музыка",
-			"Пародия",
-			"Повседневность",
-			"Полиция",
-			"Приключения",
-			"Психологическое",
-			"Романтика",
-			"Самураи",
-			"Сверхъестественное",
-			"Сёдзе",
-			"Сёдзе Ай",
-			"Сейнен",
-			"Сёнен",
-			"Сёнен Ай",
-			"Смена пола",
-			"Спорт",
-			"Супер сила",
-			"Триллер",
-			"Ужасы",
-			"Фантастика",
-			"Фэнтези",
-			"Хентай",
-			"Школа",
-			"Экшен",
-			"Этти",
-			"Юри",
-			"Яой"
-		}
+		Tags = {}
 	}
 }
 
 Desu.Keys = {
 	["По алфавиту"] = "name",
 	["По популярности"] = "popular",
-	["По обновлению"] = "updated",
-	["Манга"] = "manga",
-	["Манхва"] = "manhwa",
-	["Маньхуа"] = "manhua",
-	["Ваншот"] = "one_shot",
-	["Комикс"] = "comics",
-	["Безумие"] = "Dementia",
-	["Боевые искусства"] = "Martial Arts",
-	["Вампиры"] = "Vampire",
-	["Военное"] = "Military",
-	["Гарем"] = "Harem",
-	["Демоны"] = "Demons",
-	["Детектив"] = "Mystery",
-	["Детское"] = "Kids",
-	["Дзёсей"] = "Josei",
-	["Додзинси"] = "Doujinshi",
-	["Драма"] = "Drama",
-	["Игры"] = "Game",
-	["Исторический"] = "Historical",
-	["Комедия"] = "Comedy",
-	["Космос"] = "Space",
-	["Магия"] = "Magic",
-	["Машины"] = "Cars",
-	["Меха"] = "Mecha",
-	["Музыка"] = "Music",
-	["Пародия"] = "Parody",
-	["Повседневность"] = "Slice of Life",
-	["Полиция"] = "Police",
-	["Приключения"] = "Adventure",
-	["Психологическое"] = "Psychological",
-	["Романтика"] = "Romance",
-	["Самураи"] = "Samurai",
-	["Сверхъестественное"] = "Supernatural",
-	["Сёдзе"] = "Shoujo",
-	["Сёдзе Ай"] = "Shoujo Ai",
-	["Сейнен"] = "Seinen",
-	["Сёнен"] = "Shounen",
-	["Сёнен Ай"] = "Shounen Ai",
-	["Смена пола"] = "Gender Bender",
-	["Спорт"] = "Sports",
-	["Супер сила"] = "Super Power",
-	["Триллер"] = "Thriller",
-	["Ужасы"] = "Horror",
-	["Фантастика"] = "Sci-Fi",
-	["Фэнтези"] = "Fantasy",
-	["Хентай"] = "Hentai",
-	["Школа"] = "School",
-	["Экшен"] = "Action",
-	["Этти"] = "Ecchi",
-	["Юри"] = "Yuri",
-	["Яой"] = "Yaoi"
+	["По обновлению"] = "updated"
 }
 
 local U=NoboruSupport or dofile("ux0:data/noboru/parsers/00_NoboruSupport.lua")
@@ -147,7 +45,15 @@ function Desu:prepareFilters()
  end
  assert(#genres>0,'Desu: genre list not found')
  table.sort(genres)
+ local kinds={}
+ for block in html:gmatch('<div class="filter%-control kind%-checkbox">.-</div>') do
+  local kind=block:match('data%-kind="([^"]+)"')
+  local label=block:match('filter%-control%-text">([^<]+)<')
+  if kind and label then label=U.text(label);kinds[#kinds+1]=label;keys[label]=kind end
+ end
+ assert(#kinds>0,'Desu: kind list not found')
  local filters=table.clone(self.Filters)
+ filters[2].Tags=kinds
  filters[3].Tags=genres
  self.Filters=filters
  for name,slug in pairs(keys) do self.Keys[name]=slug end
